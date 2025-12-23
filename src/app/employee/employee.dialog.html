@@ -1,0 +1,46 @@
+<h2 class="dialog-title">
+  {{ data ? 'Edit Employee' : 'Add Employee' }}
+</h2>
+
+<form [formGroup]="form" class="dialog-body">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Department</mat-label>
+    <input matInput formControlName="department" />
+  </mat-form-field>
+
+</form>
+
+<div class="dialog-footer">
+  <button mat-stroked-button (click)="close()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ data ? 'Update' : 'Save' }}
+  </button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
