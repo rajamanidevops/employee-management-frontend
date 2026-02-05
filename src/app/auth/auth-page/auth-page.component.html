@@ -1,0 +1,73 @@
+<div class="auth-container">
+  <div class="auth-card">
+
+    <div class="auth-form">
+
+      <h2>Welcome</h2>
+
+      <!-- LOGIN -->
+      <form *ngIf="mode === 'login'" (ngSubmit)="login()" #loginForm="ngForm">
+        <div class="msg" *ngIf="successMessage">{{ successMessage }}</div>
+        <div class="err" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <input type="email" placeholder="Email" [(ngModel)]="email" name="email" required />
+        <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+
+        <button class="action-btn" type="submit" [disabled]="loading || loginForm.invalid">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+
+        <div class="links">
+          <a (click)="switchMode('forgot')">Forgot Password?</a>
+          <a (click)="switchMode('register')">Register</a>
+        </div>
+      </form>
+
+      <!-- REGISTER -->
+      <form *ngIf="mode === 'register'" (ngSubmit)="register()" #regForm="ngForm">
+        <div class="msg" *ngIf="successMessage">{{ successMessage }}</div>
+        <div class="err" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <input placeholder="Name" [(ngModel)]="name" name="name" required />
+        <input placeholder="Email" [(ngModel)]="regEmail" name="regEmail" required />
+        <input type="password" placeholder="Password" [(ngModel)]="regPassword" name="regPassword" required />
+
+        <button class="action-btn" type="submit" [disabled]="loading || regForm.invalid">
+          {{ loading ? 'Registering...' : 'Register' }}
+        </button>
+
+        <div class="links">
+          <a (click)="switchMode('login')">Back to Login</a>
+        </div>
+      </form>
+
+      <!-- FORGOT -->
+      <form *ngIf="mode === 'forgot'" (ngSubmit)="forgotPassword()" #forgotForm="ngForm">
+        <div class="msg" *ngIf="successMessage">{{ successMessage }}</div>
+        <div class="err" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <input placeholder="Email" [(ngModel)]="forgotEmail" name="forgotEmail" required />
+        <input type="password" placeholder="New Password" [(ngModel)]="newPassword" name="newPassword" required />
+        <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+
+        <button class="action-btn" type="submit" [disabled]="loading || forgotForm.invalid">
+          {{ loading ? 'Resetting...' : 'Reset Password' }}
+        </button>
+
+        <div class="links">
+          <a (click)="switchMode('login')">Back to Login</a>
+        </div>
+      </form>
+
+    </div>
+
+    <div class="auth-art">
+      <h3>Employee Management System</h3>
+    </div>
+
+  </div>
+</div>
+
+
+
+

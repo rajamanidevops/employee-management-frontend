@@ -1,0 +1,44 @@
+<h2>Create Account</h2>
+
+<div class="success" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<div class="error" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<form (ngSubmit)="register()" #regForm="ngForm">
+
+  <input
+    type="text"
+    placeholder="Full Name"
+    name="name"
+    [(ngModel)]="name"
+    required
+  />
+
+  <input
+    type="email"
+    placeholder="Email"
+    name="email"
+    [(ngModel)]="email"
+    required
+  />
+
+  <input
+    type="password"
+    placeholder="Password"
+    name="password"
+    [(ngModel)]="password"
+    required
+  />
+
+  <button type="submit" [disabled]="regForm.invalid || loading">
+    {{ loading ? 'Creating account...' : 'Register' }}
+  </button>
+
+</form>
+
+<a routerLink="/auth">← Back to Login</a>
+

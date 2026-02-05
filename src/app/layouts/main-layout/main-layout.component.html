@@ -1,0 +1,42 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><h2 class="logo">EMS</h2></div>
+
+    <nav class="nav-links">
+      <a routerLink="/app/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/app/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a routerLink="/app/configuration/employee" routerLinkActive="active">
+        <i class="fa-solid fa-gear"></i>
+        <span>Config</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">© 2026 EMS</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="brand-text">Employee Management System</span>
+
+      <div class="top-right">
+        <img
+          [src]="profileImage || 'assets/default-avatar.png'"
+          class="profile-img"
+        />
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

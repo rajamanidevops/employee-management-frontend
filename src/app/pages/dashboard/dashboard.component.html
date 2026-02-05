@@ -1,0 +1,58 @@
+<div class="dashboard">
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="summary-card blue">
+      <span>Total Employees</span>
+      <h2>{{ totalEmployees }}</h2>
+    </div>
+
+    <div class="summary-card green">
+      <span>Total Departments</span>
+      <h2>{{ totalDepartments }}</h2>
+    </div>
+  </div>
+
+  <!-- DEPARTMENT COUNTS -->
+ <div class="dept-row">
+  <div class="dept-card" *ngFor="let dept of departmentKeys">
+    <div class="dept-name">{{ dept }}</div>
+
+    <div class="dept-count">
+      {{ employeesByDepartment[dept] }}
+      {{ employeesByDepartment[dept] === 1 ? 'Employee' : 'Employees' }}
+    </div>
+  </div>
+</div>
+
+
+  <!-- CHARTS -->
+  <div class="charts">
+    <div class="chart-card pie-card">
+      <h4>Employees by Department</h4>
+      <div class="pie-box">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card bar-card">
+      <h4>Employees by Department</h4>
+      <div class="bar-box">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

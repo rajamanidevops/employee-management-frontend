@@ -1,0 +1,161 @@
+/* MAIN CONTAINER */
+.dashboard {
+  height: calc(100vh - 64px);
+  padding: 12px;
+  background: #f4f6f9;
+
+  display: grid;
+  grid-template-rows:
+    90px
+    60px
+    1fr;
+
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* ================= SUMMARY ================= */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summary-card {
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.summary-card span {
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  margin: 4px 0 0;
+  font-size: 28px;
+}
+
+.blue {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+}
+
+.green {
+  background: linear-gradient(135deg, #4caf50, #388e3c);
+}
+
+/* ================= DEPARTMENT CARDS ================= */
+.dept-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.dept-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 48px;              /* 🔥 FIX HEIGHT */
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  border-left: 4px solid #2196f3;
+}
+
+/* text */
+.dept-name {
+  font-weight: 700;
+  font-size: 12px;
+  color: #333;
+  line-height: 1;
+}
+
+.dept-count {
+  font-size: 11px;
+  color: #666;
+  line-height: 1;
+}
+
+/* color variation */
+.dept-card:nth-child(2n) { border-left-color: #4caf50; }
+.dept-card:nth-child(3n) { border-left-color: #fb8c00; }
+.dept-card:nth-child(4n) { border-left-color: #9c27b0; }
+.dept-card:nth-child(5n) { border-left-color: #03a9f4; }
+
+
+/* ================= CHART AREA ================= */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* CHART CARD */
+.chart-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 6px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 82%;
+  overflow: hidden;
+
+  /* 🔥 BORDER */
+  border: 1px solid #e0e0e0;
+}
+
+.chart-card:first-child {
+  border-color: #2196f3; /* pie */
+}
+
+.chart-card:last-child {
+  border-color: #4caf50; /* bar */
+}
+
+.chart-card h4 {
+  margin: 4px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+}
+
+/* ================= PIE CHART ================= */
+.pie-box {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;   /* 🔥 ALWAYS ROUND */
+  margin: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= BAR CHART ================= */
+.bar-box {
+  width: 100%;
+  height: 250px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CANVAS */
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

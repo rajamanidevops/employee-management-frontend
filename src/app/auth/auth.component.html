@@ -1,0 +1,44 @@
+<div class="auth-container">
+
+  <!-- Tabs -->
+  <div class="auth-tabs">
+    <button (click)="mode='login'">Login</button>
+    <button (click)="mode='register'">Register</button>
+    <button (click)="mode='forgot'">Forgot Password</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div *ngIf="mode === 'login'">
+    <h2>Login</h2>
+    <div class="error" *ngIf="loginError">{{ loginError }}</div>
+
+    <input type="email" [(ngModel)]="email" placeholder="Email">
+    <input type="password" [(ngModel)]="password" placeholder="Password">
+    <button (click)="login()">Login</button>
+  </div>
+
+  <!-- REGISTER -->
+  <div *ngIf="mode === 'register'">
+    <h2>Register</h2>
+    <div class="success" *ngIf="registerSuccess">{{ registerSuccess }}</div>
+    <div class="error" *ngIf="registerError">{{ registerError }}</div>
+
+    <input type="text" [(ngModel)]="name" placeholder="Name">
+    <input type="email" [(ngModel)]="regEmail" placeholder="Email">
+    <input type="password" [(ngModel)]="regPassword" placeholder="Password">
+    <button (click)="register()">Register</button>
+  </div>
+
+  <!-- FORGOT -->
+  <div *ngIf="mode === 'forgot'">
+    <h2>Forgot Password</h2>
+    <div class="success" *ngIf="forgotSuccess">{{ forgotSuccess }}</div>
+    <div class="error" *ngIf="forgotError">{{ forgotError }}</div>
+
+    <input type="email" [(ngModel)]="forgotEmail" placeholder="Enter your email">
+    <button (click)="forgotPassword()">Send Reset Link</button>
+  </div>
+
+</div>
+
+

@@ -1,0 +1,64 @@
+/* Page */
+.page {
+  padding: 30px 40px;
+ 
+  min-height: 100vh;
+}
+
+/* Title */
+h2.dialog-title {
+  font-size: 28px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Toolbar: Search left, Add right */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+/* SEARCH */
+.search-field {
+  width: 230px;        /* reduced width */
+  height: 45px;        /* reduce height */
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.add-btn {
+  white-space: nowrap;
+}
+
+/* Table Styling */
+table.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th.mat-header-cell {
+  background: #f1f5f9;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+td.mat-cell {
+  padding: 8px 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Paginator */
+.mat-paginator {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+

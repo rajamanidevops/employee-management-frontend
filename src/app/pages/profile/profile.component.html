@@ -1,0 +1,143 @@
+<div class="profile-wrapper" *ngIf="!loading">
+ 
+  <div class="profile-container">
+ 
+    <!-- ===== LEFT CARD : PHOTO ===== -->
+    <div class="photo-card">
+ 
+      <div class="avatar-wrapper">
+ 
+        <!-- SHOW IMAGE -->
+        <img
+          *ngIf="profileImageUrl; else letterAvatar"
+          [src]="profileImageUrl"
+          class="avatar-img"
+          alt="Profile Photo"
+        />
+ 
+        <!-- LETTER AVATAR -->
+        <ng-template #letterAvatar>
+          <div class="avatar-letter">
+            {{ profile?.name?.charAt(0) || 'U' }}
+          </div>
+        </ng-template>
+ 
+        <!-- UPLOAD FAB -->
+        <label class="fab upload-fab">
+          <input
+            type="file"
+            hidden
+            accept="image/*"
+            (change)="onPhotoSelected($event)"
+          />
+          📷
+        </label>
+ 
+        <!-- DELETE FAB -->
+        <button
+          class="fab delete-fab"
+          *ngIf="profileImageUrl"
+          (click)="deletePhoto()"
+        >
+          🗑
+        </button>
+ 
+      </div>
+ 
+      <!-- ✅ NAME & DESIGNATION UNDER IMAGE -->
+      <h3 class="profile-name">{{ profile.name }}</h3>
+      <p class="profile-designation">{{ profile.designation }}</p>
+ 
+    </div>
+ 
+    <!-- ===== RIGHT CARD : DETAILS ===== -->
+    <div class="details-card">
+ 
+      <p class="email">{{ profile.email }}</p>
+ 
+      <div class="info-list">
+        <div class="info-item">
+          <span>Phone</span>
+          <p>{{ profile.phone || '-' }}</p>
+        </div>
+ 
+        <div class="info-item">
+          <span>Designation</span>
+          <p>{{ profile.designation || '-' }}</p>
+        </div>
+ 
+        <div class="info-item">
+          <span>Address</span>
+          <p>{{ profile.address || '-' }}</p>
+        </div>
+      </div>
+ 
+      <button class="edit-btn" (click)="openEdit()">Edit Profile</button>
+ 
+    </div>
+ 
+  </div>
+ 
+  <!-- ===== EDIT MODAL ===== -->
+  <!-- ===== EDIT MODAL ===== -->
+<div class="modal-backdrop" *ngIf="showEdit">
+ 
+  <div class="employee-modal">
+ 
+    <!-- HEADER -->
+    <div class="employee-header">
+      <h3>Edit Profile</h3>
+      <span class="close" (click)="closeEdit()">×</span>
+    </div>
+ 
+    <!-- BODY -->
+    <div class="employee-body">
+      <input
+        type="text"
+        placeholder="Name"
+        [(ngModel)]="profile.name"
+      />
+ 
+      <input
+        type="text"
+        placeholder="Phone"
+        [(ngModel)]="profile.phone"
+      />
+ 
+      <input
+        type="text"
+        placeholder="Designation"
+        [(ngModel)]="profile.designation"
+      />
+ 
+      <input
+        type="text"
+        placeholder="Location"
+        [(ngModel)]="profile.address"
+      />
+    </div>
+ 
+    <!-- FOOTER -->
+    <div class="employee-footer">
+      <button class="btn-cancel" (click)="closeEdit()">Cancel</button>
+      <button class="btn-save" (click)="saveProfile()">Save</button>
+    </div>
+ 
+  </div>
+ 
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

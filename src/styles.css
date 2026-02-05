@@ -1,74 +1,57 @@
-/* REMOVE SCROLLBAR COMPLETELY */
-.employee-dialog-panel .mat-mdc-dialog-container {
-  padding: 0 !important;
-  overflow: hidden !important;
-  border-radius: 16px !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+body {
+  background-color: #f5f7fb;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+.table-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb; /* ONLY BOTTOM LINE */
+  background: #ffffff;
+}
+td {
+  font-size: 13px;
+  color: #1f2937;
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f5f9; /* VERY LIGHT LINE */
+}
+tr:hover td {
+  background-color: #f9fafb;
+}
+th:last-child,
+td:last-child {
+  text-align: center;
+  width: 110px;
+}
+mat-icon {
+  font-size: 20px;
+  cursor: pointer;
 }
 
-.employee-dialog-panel .mat-mdc-dialog-content {
-  padding: 0 !important;
-  overflow: hidden !important;
+mat-icon[color="primary"] {
+  color: #3f51b5;
 }
 
-.cdk-overlay-pane {
-  overflow: visible !important;
+mat-icon[color="warn"] {
+  color: #e53935;
 }
-
-.cdk-overlay-backdrop {
-  background: rgba(0, 0, 0, 0.55) !important;
+mat-paginator {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
 }
 
 html, body {
-  height: 100%;
-  margin: 0;
-  font-family: Roboto, Arial, sans-serif;
+  overflow: hidden;
 }
-.custom-dialog .mat-mdc-dialog-container {
-  border-radius: 16px;
-  padding: 24px;
-}
-/* ===== PROFESSIONAL DIALOG FIX ===== */
-
-.no-scroll-dialog .mat-mdc-dialog-surface {
-  overflow: hidden !important;
-  padding: 24px;
-  border-radius: 12px;
-}
-
-/* remove inner scroll */
-.no-scroll-dialog .mat-mdc-dialog-content {
-  overflow: hidden !important;
-  padding: 0 !important;
-}
-
-/* spacing between fields */
-.dialog-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.dialog-form mat-form-field {
-  width: 100%;
-}
-
-/* action buttons */
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-
-
-
-
-
-
-
-
-
-
-

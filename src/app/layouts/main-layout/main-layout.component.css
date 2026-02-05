@@ -1,0 +1,115 @@
+.layout {
+display: flex;
+min-height: 100vh;
+}
+
+
+.sidebar {
+width: 60px; /* compact like Teams */
+min-height: 100vh;
+background: linear-gradient(180deg, #0f172a, #020617);
+color: white;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 16px 8px;
+}
+.brand {
+margin-bottom: 24px;
+}
+
+
+.logo {
+font-size: 20px;
+font-weight: 700;
+}
+
+
+.nav-links {
+flex: 1;
+width: 100%;
+}
+.sidebar a {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+padding: 10px 0;
+margin-bottom: 6px;
+color: #cbd5f5;
+text-decoration: none;
+border-radius: 8px;
+}
+
+
+.sidebar a i {
+font-size: 18px;
+}
+.sidebar a span {
+font-size: 11px;
+}
+
+
+.sidebar a.active,
+.sidebar a:hover {
+background: #1e293b;
+color: white;
+}
+
+
+.sidebar-footer {
+font-size: 10px;
+opacity: 0.6;
+}
+
+
+.main {
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+
+.topbar {
+height: 60px;
+background: #1e293b;
+color: white;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 20px;
+}
+
+
+.top-right {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+
+
+.profile-img {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+object-fit: cover;
+border: 2px solid #6366f1;
+}
+
+
+.logout-btn {
+background: #fff;
+color: #000;
+border: none;
+padding: 6px 12px;
+border-radius: 4px;
+cursor: pointer;
+}
+
+
+.content {
+flex: 1;
+padding: 24px;
+background: #f4f6f9;
+}
+

@@ -1,0 +1,26 @@
+import { Injectable } from '@angular/core';
+import { CanActivate, Router } from '@angular/router';
+
+@Injectable({ providedIn: 'root' })
+export class AuthGuard implements CanActivate {
+
+  constructor(private router: Router) {}
+
+  canActivate(): boolean {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const email = localStorage.getItem('email'); // ✅ added
+
+    // ✅ allow if both exist
+    if (isLoggedIn === 'true' && email) {
+      return true;
+    }
+
+    this.router.navigate(['/auth']);
+    return false;
+  }
+}
+
+
+
+
+

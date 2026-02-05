@@ -1,0 +1,17 @@
+.config-tabs {
+  display: flex;
+  gap: 100px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  text-decoration: none;
+  color: #6b7280;
+  font-weight: 500;
+  padding-bottom: 0px;
+}
+
+.tab.active {
+  color: #2563eb;
+  border-bottom: 2px solid #2563eb;
+}

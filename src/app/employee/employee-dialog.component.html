@@ -1,0 +1,91 @@
+<div class="modal">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2>Employee Details</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div class="modal-body">
+
+    <!-- Emp No (USER INPUT) -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Emp No</mat-label>
+      <input
+        matInput
+        type="number"
+        required
+        [(ngModel)]="employee.empNo">
+    </mat-form-field>
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input
+        matInput
+        required
+        [(ngModel)]="employee.name">
+    </mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        type="email"
+        required
+        [(ngModel)]="employee.email">
+    </mat-form-field>
+
+    <!-- Department -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Department</mat-label>
+      <mat-select required [(ngModel)]="employee.departmentId">
+        <mat-option *ngFor="let dept of departments" [value]="dept.deptId">
+          {{ dept.name }} 
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button mat-button (click)="close()">Cancel</button>
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!employee.empNo || !employee.name || !employee.email || !employee.departmentId"
+      (click)="save()">
+      Save
+    </button>
+  </div>
+
+</div>
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,58 @@
+<div class="dialog">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Department Details</h2>
+    <button class="close-btn" (click)="close()">✕</button>
+  </div>
+
+  <!-- FORM CONTENT -->
+  <div class="content">
+
+    <!-- Dept ID (USER INPUT – REQUIRED) -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dept ID</mat-label>
+      <input
+        matInput
+        type="number"
+        name="deptId"
+        [(ngModel)]="department.deptId"
+        required
+      />
+    </mat-form-field>
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input
+        matInput
+        type="text"
+        name="name"
+        [(ngModel)]="department.name"
+        required
+      />
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <input
+        matInput
+        type="text"
+        name="description"
+        [(ngModel)]="department.description"
+      />
+    </mat-form-field>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="save()">
+      Save
+    </button>
+  </div>
+
+</div>
+

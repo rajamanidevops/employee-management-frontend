@@ -1,0 +1,91 @@
+/* PAGE – SAME AS DEPARTMENT */
+.department-page {
+  padding: 30px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* SEARCH */
+.search-field {
+  width: 230px;        /* reduced width */
+  height: 45px;        /* reduce height */
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ADD BUTTON */
+.add-btn {
+  height: 36px;
+}
+
+/* TABLE CARD */
+.table-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+  /* IMPORTANT: remove inner scroll */
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* TABLE */
+.professional-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* HEADER */
+th.mat-header-cell {
+  background: #f1f5f9;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+/* CELLS */
+td.mat-cell {
+  padding: 10px 12px;
+}
+
+/* ROW LINES – STRAIGHT (NO ZIGZAG) */
+tr.mat-row {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ACTION ICONS */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* PAGINATOR */
+.mat-paginator {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* IMPORTANT: Make sure page scroll works normally */
+html, body {
+  overflow-x: hidden;  /* remove horizontal scroll */
+}
+
+
+
+
+
+
+
+
+
+
