@@ -1,46 +1,86 @@
 .modal {
   background: #ffffff;
   border-radius: 16px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
 }
- 
+
+/* HEADER */
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px;
+  padding: 1px 16px;
   background: #f9fafb;
 }
- 
-.modal-body {
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+
+/* BODY – TWO COLUMNS, NO SCROLL */
+.modal-body.grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0px 16px;
 }
- 
+
+/* FOOTER */
 .modal-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 12px 16px;
   background: #f9fafb;
 }
- 
+
+/* FULL WIDTH MATERIAL FIELDS */
 mat-form-field {
   width: 100%;
 }
- 
- 
 
 
+/* ===============================
+   REDUCE INDIVIDUAL FIELD "CARD" SIZE
+   =============================== */
 
+/* Remove extra bottom space added by material */
+::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 0 !important;
+  margin-bottom: 6px !important;
+}
 
+/* Reduce overall field height */
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+  height: 20px !important;
+  align-items: center !important;
+}
 
+/* Reduce inner padding (THIS IS THE MAIN FIX) */
+::ng-deep .mat-form-field-infix {
+  padding: 0.2em 0 0.2em 0 !important;
+  border-top: 0 !important;
+}
 
+/* Make label sit closer to input */
+::ng-deep .mat-form-field-label {
+  font-size: 12px !important;
+  transform: translateY(-1.1em) scale(0.85) !important;
+}
 
+/* Input text smaller */
+::ng-deep .mat-input-element {
+  font-size: 13px !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+}
 
+/* Select value smaller */
+::ng-deep .mat-select-value {
+  font-size: 13px !important;
+}
 
-
-
-
+/* Reduce arrow / icon spacing */
+::ng-deep .mat-form-field-suffix,
+::ng-deep .mat-form-field-prefix {
+  top: 0 !important;
+}

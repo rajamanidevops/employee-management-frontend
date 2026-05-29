@@ -1,0 +1,94 @@
+<!-- OVERLAY MUST WRAP EVERYTHING -->
+<div class="overlay" (click)="close()">
+
+  <!-- STOP click bubbling -->
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <div>
+        <h3>Team Members</h3>
+        <p class="sub">Active employees under your management</p>
+      </div>
+
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-body">
+
+      <div *ngIf="loading" class="loading">Loading...</div>
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <div class="grid">
+
+        <div class="member-card" *ngFor="let m of teamMembers">
+
+          <div class="top">
+            <div class="avatar">
+              {{ m.name?.charAt(0) || 'U' }}
+            </div>
+
+            <div class="info">
+              <h4>{{ m.name }}</h4>
+              <span>{{ m.designation }}</span>
+            </div>
+
+            <span class="status" [ngClass]="m.attendance">
+              {{ m.attendance }}
+            </span>
+          </div>
+
+          <div class="details">
+            <div class="row">
+              <span>Emp No</span>
+              <b>{{ m.empNo }}</b>
+            </div>
+
+            <div class="row">
+              <span>Dept</span>
+              <b>{{ m.department }}</b>
+            </div>
+
+            <div class="row">
+              <span>Email</span>
+              <b>{{ m.email }}</b>
+            </div>
+
+            <div class="row">
+              <span>Role</span>
+              <b>{{ m.role }}</b>
+            </div>
+          </div>
+<div class="bottom">
+
+  <span class="chip green">
+    Approved: {{ m.approvedLeaves }}
+  </span>
+
+  <span class="chip blue">
+    Pending: {{ m.pendingLeaves }}
+  </span>
+
+  <span class="chip red">
+    Rejected: {{ m.rejectedLeaves }}
+  </span>
+ <span class="chip green">
+  CL: {{ m.clBalance }} | SL: {{ m.slBalance }} | EL: {{ m.elBalance }}
+</span>
+
+</div>
+
+
+
+        </div>
+
+      </div>
+
+      <div *ngIf="!loading && teamMembers.length === 0" class="empty">
+        No team members found
+      </div>
+
+    </div>
+  </div>
+</div>

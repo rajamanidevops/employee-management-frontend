@@ -1,0 +1,42 @@
+<div class="chat-container" [class.open]="isChatOpen">
+
+  <div class="chat-header">
+    🤖 Employee Assistant
+    <span class="close-btn" (click)="toggleChat()">✖</span>
+  </div>
+
+  <div class="chat-actions">
+    <button (click)="sendQuick('show employees')">Show Employees</button>
+    <button (click)="sendQuick('help')">Help</button>
+    <button (click)="sendQuick('my profile')">My Profile</button>
+    <button (click)="sendQuick('my basic information')">Basic Info</button>
+  </div>
+
+  <div class="chat-body" #chatBody>
+    <div
+      *ngFor="let msg of chatbotService.getMessagesObservable(role) | async"
+      class="message"
+      [ngClass]="msg.sender === 'USER' ? 'user' : 'bot'"
+    >
+      <div class="message-text">
+        <div *ngFor="let line of msg.text.split('\n')">
+          {{ line }}
+        </div>
+      </div>
+      <div class="message-time">
+        {{ msg.time | date:'shortTime' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Type your message..."
+    />
+    <button type="button" (click)="sendMessage()">➤</button>
+  </div>
+
+</div>

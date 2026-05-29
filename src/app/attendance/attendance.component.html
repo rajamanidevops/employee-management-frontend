@@ -1,0 +1,443 @@
+<div class="attendance-page">
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">📅</div>
+
+    <div>
+      <h2>My Attendance</h2>
+      <span>{{ todayDate | date:'dd MMM yyyy, EEEE' }}</span>
+    </div>
+  </div>
+</div>
+
+  <!-- STATUS CARD -->
+<div class="status-card">
+
+  <div class="status-left">
+
+    <div class="status-icon status-{{ today?.status || 'ABSENT' }}">
+      <span *ngIf="today?.status === 'PRESENT'">✔</span>
+      <span *ngIf="today?.status === 'ABSENT'">✖</span>
+      <span *ngIf="today?.status === 'LEAVE'">📄</span>
+      <span *ngIf="today?.status === 'WEEK_OFF'">🌙</span>
+       <span *ngIf="today?.status === 'HALF_DAY'">🌓</span>
+         <!-- LATE -->
+  <span *ngIf="today?.status === 'LATE'">⏰</span>
+    </div>
+
+    <div>
+      <h3>{{ today?.status || 'ABSENT' }}</h3>
+      <p>Today Attendance Status</p>
+    </div>
+
+  </div>
+
+<div class="status-meta">
+  <p>🟢 <strong>Check-In:</strong> {{ formatTime(today?.checkInTime) }}</p>
+  <p>🔴 <strong>Check-Out:</strong> {{ formatTime(today?.checkOutTime) }}</p>
+  <p>⏱️ <strong>Working Hours:</strong>
+     {{ calculateWorkingHours(today?.checkInTime, today?.checkOutTime) }}
+  </p>
+</div>
+
+<div class="btns">
+
+  <!-- CHECK-IN -->
+  <button
+    *ngIf="!today?.checkInTime && today?.status !== 'WEEK_OFF' && today?.status !== 'HOLIDAY'"
+    class="btn checkin"
+    (click)="checkIn()">
+    ▶️ Check In
+  </button>
+
+  <!-- CHECK-OUT -->
+  <button
+    *ngIf="today?.checkInTime && !today?.checkOutTime"
+    class="btn checkout"
+    (click)="checkOut()">
+    ⏹️ Check Out
+  </button>
+
+</div>
+
+</div>
+
+  <!-- STATS -->
+<!-- STATS -->
+<!-- STATS -->
+<div class="stats-grid">
+  <div class="stat-card present">
+    <div class="stat-top">
+      <span class="stat-icon">✔</span>
+      <span class="stat-title">Present</span>
+    </div>
+    <h3>{{ present }}</h3>
+  </div>
+
+  <div class="stat-card half-day">
+    <div class="stat-top">
+      <span class="stat-icon">½</span>
+      <span class="stat-title">Half Day</span>
+    </div>
+    <h3>{{ halfDay }}</h3>
+  </div>
+
+  <div class="stat-card absent">
+    <div class="stat-top">
+      <span class="stat-icon">✖</span>
+      <span class="stat-title">Absent</span>
+    </div>
+    <h3>{{ absent }}</h3>
+  </div>
+
+  <div class="stat-card late">
+    <div class="stat-top">
+      <span class="stat-icon">⏱</span>
+      <span class="stat-title">Late</span>
+    </div>
+    <h3>{{ late }}</h3>
+  </div>
+
+  <div class="stat-card leave">
+    <div class="stat-top">
+      <span class="stat-icon">📄</span>
+      <span class="stat-title">Leave</span>
+    </div>
+    <h3>{{ leaveCount }}</h3>
+  </div>
+</div>
+
+  <!-- CALENDAR + LEAVE -->
+  <div class="calendar-layout">
+
+    <!-- CALENDAR -->
+    <div class="calendar-left">
+      <div class="calendar">
+
+        <div class="calendar-header">
+          <button (click)="prevMonth()">&lt;</button>
+          <h3>{{ currentDate | date:'MMMM yyyy' }}</h3>
+          <button (click)="nextMonth()">&gt;</button>
+        </div>
+
+        <div class="week">
+          <span>Sun</span><span>Mon</span><span>Tue</span>
+          <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="days">
+         <div *ngFor="let d of calendarDays"
+     class="day"
+     [class.empty]="d.empty"
+     [class.disabled]="d.disabled"
+     (click)="!d.disabled && selectDate(d)">
+
+  <div *ngIf="!d.empty"
+       class="date-circle"
+     [ngClass]="[
+  d.status,
+  d.isToday ? ('today-ring ' + d.status) : ''
+]">
+    {{ d.day }}
+  </div>
+</div>
+        </div>
+
+<div class="legend">
+  <div class="legend-item">
+    <span class="dot PRESENT"></span> Present
+  </div>
+  <div class="legend-item">
+    <span class="dot LATE"></span> Late
+  </div>
+  <div class="legend-item">
+    <span class="dot ABSENT"></span> Absent
+  </div>
+  <div class="legend-item">
+    <span class="dot LEAVE"></span> Leave
+  </div>
+  <div class="legend-item">
+    <span class="dot WEEK_OFF"></span> Week Off
+  </div>
+  <div class="legend-item">
+    <span class="dot HOLIDAY"></span> Holiday
+  </div>
+</div>
+
+
+      </div>
+    </div>
+
+    <!-- LEAVE BALANCE -->
+<!-- RIGHT SIDE (TWO EQUAL CARDS STACKED) -->
+<div class="calendar-right">
+
+  <!-- LEAVE BALANCE CARD -->
+  <div class="leave-wrapper leave-balance-card">
+
+    <h4>
+      <i class="fa-solid fa-wallet"></i>
+      Leave Balance
+    </h4>
+
+    <div class="leave-item cl">
+      <span>
+        <i class="fa-solid fa-umbrella-beach"></i>
+        Casual Leave (CL)
+      </span>
+      <b>{{ leaveBalance.CL.used }} / {{ leaveBalance.CL.total }}</b>
+    </div>
+
+    <div class="leave-item sl">
+      <span>
+        <i class="fa-solid fa-notes-medical"></i>
+        Sick Leave (SL)
+      </span>
+      <b>{{ leaveBalance.SL.used }} / {{ leaveBalance.SL.total }}</b>
+    </div>
+
+    <div class="leave-item el">
+      <span>
+        <i class="fa-solid fa-calendar-check"></i>
+        Earned Leave (EL)
+      </span>
+      <b>{{ leaveBalance.EL.used }} / {{ leaveBalance.EL.total }}</b>
+    </div>
+
+    <button class="apply-btn" type="button" (click)="openLeaveModal()">
+      <i class="fa-solid fa-plus"></i>
+      Apply Leave
+    </button>
+
+  </div>
+
+  <!-- LEAVE HISTORY CARD -->
+  <div class="leave-history-card">
+
+    <div class="history-header">
+      <h4>
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Leave History
+      </h4>
+      <button class="view-btn" type="button" (click)="showHistoryPopup = true">
+        <i class="fa-solid fa-eye"></i>
+        View
+      </button>
+    </div>
+
+    <p class="empty">
+      <i class="fa-solid fa-info-circle"></i>
+      View your applied, approved, or rejected leaves
+    </p>
+
+  </div>
+
+</div>
+  
+
+  <!-- SIDE PANEL OVERLAY -->
+ <div class="side-overlay"
+     *ngIf="selectedDate"
+     (click)="closePanel()"></div>
+
+  <!-- SIDE PANEL -->
+  <div class="side-panel"
+       [class.open]="selectedDate">
+
+    <div class="panel-header">
+      <h3>Attendance Details</h3>
+      <button class="close-btn"
+              type="button"
+              (click)="closePanel()">✕</button>
+    </div>
+
+    <div *ngIf="selectedDate">
+      <p><b>Date:</b> {{ selectedDate.dateStr }}</p>
+      <p><b>Status:</b> {{ selectedDate.status }}</p>
+
+      <p><b>Check In:</b>
+        {{ selectedRecord?.checkInTime ? formatTime(selectedRecord.checkInTime) : '--' }}
+      </p>
+
+      <p><b>Check Out:</b>
+        {{ selectedRecord?.checkOutTime ? formatTime(selectedRecord.checkOutTime) : '--' }}
+      </p>
+
+      <p>
+        <b>Working:</b>
+        {{ calculateWorkingHours(selectedRecord?.checkInTime, selectedRecord?.checkOutTime) }}
+      </p>
+
+      <p *ngIf="selectedRecord?.leaveDuration">
+        <b>Leave Type:</b> {{ selectedRecord.leaveDuration }}
+      </p>
+
+      <p [ngClass]="getLateClass(selectedRecord?.lateMinutes)">
+        <b>Late Minutes:</b> {{ selectedRecord?.lateMinutes || 0 }}
+      </p>
+    </div>
+  </div>
+
+  <!-- LEAVE MODAL OVERLAY -->
+  <div class="leave-overlay"
+       *ngIf="showLeaveModal"
+       (click)="closeLeaveModal()"></div>
+
+  <!-- LEAVE MODAL -->
+  <div class="leave-modal"
+       *ngIf="showLeaveModal"
+       (click)="$event.stopPropagation()">
+
+    <div class="leave-modal-header">
+      <h3>Apply Leave</h3>
+      <button class="close-btn"
+              type="button"
+              (click)="closeLeaveModal()">✕</button>
+    </div>
+
+    <div class="leave-modal-body">
+
+      <label>Leave Type</label>
+      <select [(ngModel)]="leaveForm.type">
+        <option value="CL">Casual Leave (CL)</option>
+        <option value="SL">Sick Leave (SL)</option>
+        <option value="EL">Earned Leave (EL)</option>
+      </select>
+      <!-- Leave Session -->
+<label>Leave Session</label>
+<div class="session-row">
+<label class="session-option">
+  <input type="radio"
+         name="session"
+         value="FULL"
+         [(ngModel)]="leaveForm.leaveSession">
+  <span>Full Day</span>
+</label>
+
+<label class="session-option">
+  <input type="radio"
+         name="session"
+         value="HALF_DAY"
+         [(ngModel)]="leaveForm.leaveSession">
+  <span>Half Day</span>
+</label>
+
+  
+</div>
+
+      <div class="date-row">
+        <div>
+          <label>From</label>
+          <input type="date"
+                 [(ngModel)]="leaveForm.from"
+                 (change)="onFromDateChange()">
+        </div>
+
+        <div>
+          <label>To</label>
+          <input type="date"
+                 [(ngModel)]="leaveForm.to"
+                 [min]="leaveForm.from">
+        </div>
+      </div>
+
+      <label>Reason</label>
+      <textarea rows="3"
+                placeholder="Enter reason"
+                [(ngModel)]="leaveForm.reason"></textarea>
+
+      <div class="modal-actions">
+        <button class="cancel" (click)="closeLeaveModal()">Cancel</button>
+        <button class="submit" (click)="submitLeave()">Apply</button>
+      </div>
+
+    </div>
+  </div>
+
+<!-- HISTORY OVERLAY -->
+<div class="history-overlay"
+     *ngIf="showHistoryPopup"
+     (click)="showHistoryPopup = false"></div>
+
+<!-- HISTORY POPUP -->
+<div class="history-modal"
+     *ngIf="showHistoryPopup"
+     (click)="$event.stopPropagation()">
+
+ <div class="leave-modal-header">
+    <h3>My Leave History</h3>
+    <button (click)="showHistoryPopup = false">✕</button>
+  </div>
+
+  <div class="leave-modal-body">
+    <div class="leave-table-wrapper">
+
+      <table class="leave-table">
+      <thead>
+  <tr>
+    <th>From</th>
+    <th>To</th>
+    <th>Type</th>
+    <th>Session</th>
+    <th>Reason</th>
+    <th>Reject Reason</th>
+    <th>Status</th>
+    <th>Approved By</th>
+    <th>Action Date</th>
+  </tr>
+</thead>
+
+     <tbody>
+<tr *ngFor="let leave of myLeaves">
+
+  <td>{{ leave.fromDate | date:'dd MMM' }}</td>
+  <td>{{ leave.toDate | date:'dd MMM' }}</td>
+  <td>{{ leave.leaveType }}</td>
+
+  <!-- Session FIXED -->
+  <td>
+    {{ leave.leaveSession === 'HALF_DAY' ? 'Half Day' : 'Full Day' }}
+  </td>
+
+  <td>{{ leave.reason ?? '-' }}</td>
+  <td>
+  <span *ngIf="leave.status === 'REJECTED'" class="reject-badge">
+    {{ leave.rejectionRemarks ?? '-' }}
+  </span>
+  <span *ngIf="leave.status !== 'REJECTED'">-</span>
+</td>
+
+  <td>
+    <span class="leave-status {{ leave.status }}">
+      {{ leave.status }}
+    </span>
+  </td>
+
+  <td>{{ leave.approvedBy || '-' }}</td>
+
+  <td>
+    <ng-container [ngSwitch]="leave.status">
+      <span *ngSwitchCase="'PENDING'">
+        {{ leave.fromDate | date:'dd MMM yyyy' }}
+      </span>
+      <span *ngSwitchDefault>
+        {{ leave.approvedAt | date:'dd MMM yyyy' }}
+      </span>
+    </ng-container>
+  </td>
+
+</tr>
+
+  <tr *ngIf="myLeaves?.length === 0">
+    <td colspan="8" style="text-align:center;color:gray;">
+      No leave records found
+    </td>
+  </tr>
+</tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+</div>

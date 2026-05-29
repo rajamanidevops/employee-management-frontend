@@ -1,0 +1,169 @@
+<div class="documents-page">
+
+<h2>Employee Documents</h2>
+
+<div class="documents-grid">
+
+<!-- Aadhaar -->
+<div class="doc-card">
+
+<div class="doc-header">
+📄 Aadhaar
+</div>
+
+<div class="doc-body">
+
+<p *ngIf="documents.aadhaar">{{documents.aadhaar}}</p>
+<p *ngIf="!documents.aadhaar" class="empty">No document uploaded</p>
+
+<input
+*ngIf="editMode"
+type="file"
+(change)="onFileSelected($event,'aadhaar')"
+/>
+
+</div>
+
+<div class="doc-footer">
+
+<button *ngIf="documents.aadhaar">Preview</button>
+<button *ngIf="documents.aadhaar">Download</button>
+
+</div>
+
+</div>
+
+
+<!-- PAN -->
+<div class="doc-card">
+
+<div class="doc-header">
+📄 PAN
+</div>
+
+<div class="doc-body">
+
+<p *ngIf="documents.pan">{{documents.pan}}</p>
+<p *ngIf="!documents.pan" class="empty">No document uploaded</p>
+
+<input
+*ngIf="editMode"
+type="file"
+(change)="onFileSelected($event,'pan')"
+/>
+
+</div>
+
+<div class="doc-footer">
+
+<button *ngIf="documents.pan">Preview</button>
+<button *ngIf="documents.pan">Download</button>
+
+</div>
+
+</div>
+
+
+<!-- Resume -->
+<div class="doc-card">
+
+<div class="doc-header">
+📄 Resume
+</div>
+
+<div class="doc-body">
+
+<p *ngIf="documents.resume">{{documents.resume}}</p>
+<p *ngIf="!documents.resume" class="empty">No document uploaded</p>
+
+<input
+*ngIf="editMode"
+type="file"
+(change)="onFileSelected($event,'resume')"
+/>
+
+</div>
+
+<div class="doc-footer">
+
+<button *ngIf="documents.resume">Preview</button>
+<button *ngIf="documents.resume">Download</button>
+
+</div>
+
+</div>
+
+
+<!-- Offer Letter -->
+<div class="doc-card">
+
+<div class="doc-header">
+📄 Offer Letter
+</div>
+
+<div class="doc-body">
+
+<p *ngIf="documents.offerLetter">{{documents.offerLetter}}</p>
+<p *ngIf="!documents.offerLetter" class="empty">No document uploaded</p>
+
+<input
+*ngIf="editMode"
+type="file"
+(change)="onFileSelected($event,'offerLetter')"
+/>
+
+</div>
+
+<div class="doc-footer">
+
+<button *ngIf="documents.offerLetter">Preview</button>
+<button *ngIf="documents.offerLetter">Download</button>
+
+</div>
+
+</div>
+
+
+<!-- Experience -->
+<div class="doc-card">
+
+<div class="doc-header">
+📄 Experience Letter
+</div>
+
+<div class="doc-body">
+
+<p *ngIf="documents.experienceLetter">{{documents.experienceLetter}}</p>
+<p *ngIf="!documents.experienceLetter" class="empty">No document uploaded</p>
+
+<input
+*ngIf="editMode"
+type="file"
+(change)="onFileSelected($event,'experienceLetter')"
+/>
+
+</div>
+
+<div class="doc-footer">
+
+<button *ngIf="documents.experienceLetter">Preview</button>
+<button *ngIf="documents.experienceLetter">Download</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<button *ngIf="!editMode" (click)="edit()">Edit</button>
+
+<button *ngIf="editMode" (click)="submit()">Submit</button>
+
+<button *ngIf="editMode" (click)="cancel()">Cancel</button>
+
+</div>
+
+</div>

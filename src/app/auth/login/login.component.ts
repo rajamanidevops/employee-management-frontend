@@ -24,8 +24,13 @@ export class LoginComponent {
     private snackBar: MatSnackBar
   ) {}
 
-  login() {
+  login(): void {
     if (this.loading) return;
+
+    if (!this.email || !this.password) {
+      this.openSnack('Email and password are required');
+      return;
+    }
 
     this.loading = true;
 
@@ -36,24 +41,40 @@ export class LoginComponent {
       next: (res: any) => {
         this.loading = false;
 
-        if (res?.success) {
-          localStorage.setItem('isLoggedIn', 'true');
-          localStorage.setItem('userEmail', this.email.trim().toLowerCase()); // IMPORTANT
-          localStorage.setItem('user', JSON.stringify(res.data));
-
-          this.router.navigateByUrl('/app/dashboard');
-        } else {
-          this.openSnack(res?.message || 'Login failed');
+        if (!res?.success) {
+          this.openSnack(res?.message || 'Invalid email or password');
+          return;
         }
+
+        // Use backend role and email
+        const role = res.role || 'USER';
+        const email = this.email.trim().toLowerCase();
+
+        // Save to localStorage
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('email', email);
+        localStorage.setItem('role', role);
+        localStorage.setItem('user', JSON.stringify({ email, role }));
+
+        this.openSnack('Login successful');
+
+        // Navigate based on role
+        setTimeout(() => {
+          if (role === 'ADMIN') {
+            this.router.navigate(['/app/dashboard']);
+          } else {
+            this.router.navigate(['/app/profile']);
+          }
+        });
       },
-      error: () => {
+      error: (err) => {
         this.loading = false;
-        this.openSnack('Server error');
+        this.openSnack(err?.error?.message || 'Server error. Please try again');
       }
     });
   }
 
-  private openSnack(message: string) {
+  private openSnack(message: string): void {
     this.snackBar.open(message, 'Close', {
       duration: 2500,
       verticalPosition: 'top'

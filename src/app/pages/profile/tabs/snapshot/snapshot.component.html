@@ -1,0 +1,205 @@
+<div class="snapshot-container">
+
+<!-- ================= BASIC INFORMATION ================= -->
+
+<h3 class="section-title">Basic Information</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Prefix</label>
+<input [(ngModel)]="snapshot.prefix" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>First Name</label>
+<input [(ngModel)]="snapshot.firstName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Middle Name</label>
+<input [(ngModel)]="snapshot.middleName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Last Name</label>
+<input [(ngModel)]="snapshot.lastName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Employee Code</label>
+<input [(ngModel)]="snapshot.employeeCode" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Date Of Birth</label>
+<input type="date" [(ngModel)]="snapshot.dateOfBirth" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Gender</label>
+<input [(ngModel)]="snapshot.gender" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Blood Group</label>
+<input [(ngModel)]="snapshot.bloodGroup" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Nationality</label>
+<input [(ngModel)]="snapshot.nationality" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Work Email</label>
+<input [(ngModel)]="snapshot.workEmail" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>ISD Code</label>
+<input [(ngModel)]="snapshot.isdCode" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Mobile Number</label>
+<input [(ngModel)]="snapshot.mobileNumber" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Biometric ID</label>
+<input [(ngModel)]="snapshot.biometricId" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Skill Type</label>
+<input [(ngModel)]="snapshot.skillType" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- ================= EMPLOYMENT ================= -->
+
+<h3 class="section-title">Employment Information</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Employment Type</label>
+<input [(ngModel)]="snapshot.employmentType" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Employment Status</label>
+<input [(ngModel)]="snapshot.employmentStatus" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Date Of Joining</label>
+<input type="date" [(ngModel)]="snapshot.dateOfJoining" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Date Of Confirmation</label>
+<input type="date" [(ngModel)]="snapshot.dateOfConfirmation" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Retirement Date</label>
+<input type="date" [(ngModel)]="snapshot.retirementDate" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Other Status ID</label>
+<input [(ngModel)]="snapshot.otherStatusId" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Other Status Date</label>
+<input type="date" [(ngModel)]="snapshot.otherStatusDate" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Other Status Remarks</label>
+<input [(ngModel)]="snapshot.otherStatusRemarks" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- ================= POSITION DETAILS ================= -->
+
+<h3 class="section-title">Position Details</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Company</label>
+<input [(ngModel)]="snapshot.company" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Business Unit</label>
+<input [(ngModel)]="snapshot.businessUnit" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Department</label>
+<input [(ngModel)]="snapshot.department" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Sub Department</label>
+<input [(ngModel)]="snapshot.subDepartment" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Designation</label>
+<input [(ngModel)]="snapshot.designation" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Region</label>
+<input [(ngModel)]="snapshot.region" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Branch</label>
+<input [(ngModel)]="snapshot.branch" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Sub Branch</label>
+<input [(ngModel)]="snapshot.subBranch" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Grade</label>
+<input [(ngModel)]="snapshot.grade" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Reporting Manager</label>
+<input [(ngModel)]="snapshot.reportingManager" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Functional Manager</label>
+<input [(ngModel)]="snapshot.functionalManager" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="buttons">
+
+<button *ngIf="!editMode" (click)="enableEdit()">Edit</button>
+
+<button *ngIf="editMode" (click)="saveSnapshot()">Save</button>
+
+</div>
+
+</div>

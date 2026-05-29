@@ -1,0 +1,96 @@
+<div class="history-page">
+
+<h2>Employee History</h2>
+
+<div class="history-card">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Type</th>
+<th>Old Value</th>
+<th>New Value</th>
+<th>Requested By</th>
+<th>Approved By</th>
+<th *ngIf="editMode">Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let h of historyList">
+
+<td>
+<input
+*ngIf="editMode"
+[(ngModel)]="h.type"
+/>
+
+<span *ngIf="!editMode">{{h.type}}</span>
+</td>
+
+<td>
+<input
+*ngIf="editMode"
+[(ngModel)]="h.oldValue"
+/>
+
+<span *ngIf="!editMode">{{h.oldValue}}</span>
+</td>
+
+<td>
+<input
+*ngIf="editMode"
+[(ngModel)]="h.newValue"
+/>
+
+<span *ngIf="!editMode">{{h.newValue}}</span>
+</td>
+
+<td>
+<input
+*ngIf="editMode"
+[(ngModel)]="h.requestedBy"
+/>
+
+<span *ngIf="!editMode">{{h.requestedBy}}</span>
+</td>
+
+<td>
+<input
+*ngIf="editMode"
+[(ngModel)]="h.approvedBy"
+/>
+
+<span *ngIf="!editMode">{{h.approvedBy}}</span>
+</td>
+
+<td *ngIf="editMode">
+
+<button (click)="delete(h.id)">Delete</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="actions">
+
+<button *ngIf="editMode" (click)="addHistory()">Add Row</button>
+
+<button *ngIf="!editMode" (click)="edit()">Edit</button>
+
+<button *ngIf="editMode" (click)="submit()">Submit</button>
+
+</div>
+
+</div>

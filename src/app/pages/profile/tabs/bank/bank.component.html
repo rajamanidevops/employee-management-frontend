@@ -1,0 +1,79 @@
+<div class="bank-card">
+
+<h3 class="section-title">Bank Details</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Bank Name</label>
+<input [(ngModel)]="bank.bankName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Account Holder Name</label>
+<input [(ngModel)]="bank.accountHolderName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Account Number</label>
+<input [(ngModel)]="bank.accountNumber" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>IFSC Code</label>
+<input [(ngModel)]="bank.ifscCode" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Salary Pay Mode</label>
+<select [(ngModel)]="bank.salaryPayMode" [disabled]="!editMode">
+<option value="">Select</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cheque">Cheque</option>
+<option value="Cash">Cash</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Reimbursement Same As Salary</label>
+<select [(ngModel)]="bank.reimbursementSameAsSalary" [disabled]="!editMode">
+<option [ngValue]="true">Yes</option>
+<option [ngValue]="false">No</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Reimbursement Pay Mode</label>
+<select [(ngModel)]="bank.reimbursementPayMode" [disabled]="!editMode">
+<option value="">Select</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cheque">Cheque</option>
+<option value="Cash">Cash</option>
+</select>
+</div>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+
+<div class="actions">
+
+<button
+*ngIf="!editMode"
+class="edit-btn"
+(click)="enableEdit()"
+>
+Edit
+</button>
+
+<button
+*ngIf="editMode"
+class="save-btn"
+(click)="save()"
+>
+Submit
+</button>
+
+</div>
+
+</div>

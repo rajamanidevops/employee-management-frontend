@@ -1,26 +1,61 @@
 <div class="employee-page">
 
-  <!-- Toolbar (EXACT SAME AS DEPARTMENT) -->
-  <div class="toolbar">
-    <mat-form-field appearance="outline" class="search-field">
-      <mat-label>Search (Emp No / Name)</mat-label>
-      <input
-        matInput
-        (keyup)="applySearch()"
-        placeholder="Search..."
-      />
-    </mat-form-field>
+  <!-- Toolbar -->
+ <div class="toolbar">
 
-    <button
+  <!-- LEFT: SEARCH -->
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search (Emp No / Name)</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchText"
+      (keyup)="applySearch()"
+      placeholder="Search..."
+    />
+  </mat-form-field>
+
+  <!-- RIGHT: ACTION GROUP -->
+  <div class="action-group">
+
+    <!-- ADD EMPLOYEE -->
+  
+
+<!-- EXPORT -->
+<!-- EXPORT -->
+<!-- EXPORT -->
+<!-- EXPORT -->
+<button
+  mat-icon-button
+  class="action-btn download"
+  matTooltip="Export Excel"
+  (click)="openExportDialog()"
+>
+  <mat-icon>download</mat-icon>
+</button>
+
+<!-- IMPORT -->
+<button
+  mat-icon-button
+  class="action-btn upload"
+  matTooltip="Import Excel"
+  (click)="openImportDialog()"
+>
+  <mat-icon>upload</mat-icon>
+</button>
+
+  <button
       mat-raised-button
       color="primary"
       class="add-btn"
       (click)="openAddEmployee()"
     >
-      Add Employee
+      +Add
     </button>
+
   </div>
 
+</div>
+ 
   <!-- Table Card -->
   <div class="table-card">
     <div class="table-scroll">
@@ -57,34 +92,78 @@
           <td mat-cell *matCellDef="let e">{{ e.email }}</td>
         </ng-container>
 
-        <!-- Department -->
-        <ng-container matColumnDef="department">
-          <th mat-header-cell *matHeaderCellDef>Department</th>
-          <td mat-cell *matCellDef="let e">
-            {{ e.department?.name }} ({{ e.department?.deptId }})
-          </td>
-        </ng-container>
+       <!-- Department -->
+<ng-container matColumnDef="department">
+  <th mat-header-cell *matHeaderCellDef>Department</th>
+  <td mat-cell *matCellDef="let e">
+   {{ e.departmentName }}
+  </td>
+</ng-container>
+
+
+
+<ng-container matColumnDef="role">
+  <th mat-header-cell *matHeaderCellDef>Role</th>
+  <td mat-cell *matCellDef="let e">
+    {{ e.role }}
+  </td>
+</ng-container>
+
+<!-- Manager -->
+<ng-container matColumnDef="manager">
+  <th mat-header-cell *matHeaderCellDef>Manager</th>
+  <td mat-cell *matCellDef="let e">
+    {{ e.managerName || '—' }}
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="doj">
+  <th mat-header-cell *matHeaderCellDef>DOJ</th>
+  <td mat-cell *matCellDef="let e">
+    {{ e.dateOfJoining ? (e.dateOfJoining | date:'dd-MM-yyyy') : '-' }}
+  </td>
+</ng-container>
+
+<!-- Date of Leaving -->
+<ng-container matColumnDef="dol">
+  <th mat-header-cell *matHeaderCellDef>DOL</th>
+  <td mat-cell *matCellDef="let e">
+    {{ e.dateOfLeaving ? (e.dateOfLeaving | date:'dd-MM-yyyy') : '—' }}
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="status">
+  <th mat-header-cell *matHeaderCellDef>Status</th>
+  <td mat-cell *matCellDef="let e">
+    <span
+      class="status-chip"
+      [class.active]="getStatus(e) === 'Active'"
+    >
+      {{ getStatus(e) }}
+    </span>
+  </td>
+</ng-container>
+
+
+
+
 
         <!-- Actions -->
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef>Actions</th>
-          <td mat-cell *matCellDef="let e" class="actions">
-            <button
-              mat-icon-button
-              color="primary"
-              (click)="editEmployee(e)"
-            >
-              <mat-icon>edit</mat-icon>
-            </button>
+        <td mat-cell *matCellDef="let e" class="actions">
+  <button mat-icon-button class="table-action view" (click)="viewEmployee(e)">
+    <mat-icon>visibility</mat-icon>
+  </button>
 
-            <button
-              mat-icon-button
-              color="warn"
-              (click)="deleteEmployee(e.id)"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-          </td>
+  <button mat-icon-button class="table-action edit" (click)="editEmployee(e)">
+    <mat-icon>edit</mat-icon>
+  </button>
+
+  <button mat-icon-button class="table-action delete" (click)="deleteEmployee(e.id)">
+    <mat-icon>delete</mat-icon>
+  </button>
+</td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -103,6 +182,8 @@
   </div>
 
 </div>
+
+
 
 
 

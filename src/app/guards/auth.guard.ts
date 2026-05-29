@@ -1,26 +1,32 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { CanActivate, ActivatedRouteSnapshot, Router } from '@angular/router';
+import { KeycloakService } from '../services/keycloak.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
 
-  constructor(private router: Router) {}
+  constructor(
+    private keycloak: KeycloakService,
+    private router: Router
+  ) {}
 
-  canActivate(): boolean {
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    const email = localStorage.getItem('email'); // ✅ added
+  async canActivate(route: ActivatedRouteSnapshot): Promise<boolean> {
 
-    // ✅ allow if both exist
-    if (isLoggedIn === 'true' && email) {
-      return true;
+    // 🔥 WAIT UNTIL KEYCLOAK IS READY
+    const loggedIn = await this.keycloak.isLoggedIn();
+
+    if (!loggedIn) {
+      this.keycloak.login();
+      return false;
     }
 
-    this.router.navigate(['/auth']);
-    return false;
+    const expectedRole = route.data?.['role'];
+
+    if (expectedRole && !this.keycloak.hasRole(expectedRole)) {
+      this.router.navigate(['/app/profile']);
+      return false;
+    }
+
+    return true;
   }
 }
-
-
-
-
-

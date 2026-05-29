@@ -1,0 +1,57 @@
+<div class="import-dialog">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Import Employees</h2>
+    <button class="close-btn" (click)="close()">✖</button>
+  </div>
+  <!-- SUB TEXT -->
+  <div class="sub-text">
+    Upload an Excel file to import employees with filters
+  </div>
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="info-box">
+      <mat-icon>info</mat-icon>
+      <div>
+        <p>Please upload the Excel file in the given format</p>
+        <a href="#">Download Template</a>
+      </div>
+    </div>
+
+    <!-- FILE UPLOAD -->
+    <div class="upload-box">
+
+      <div class="upload-row">
+        
+        <h3>Select Excel File</h3>
+
+        <div class="file-action">
+          <input type="file" hidden #fileInput (change)="onFileSelected($event)">
+
+          <button class="choose-btn" (click)="fileInput.click()">
+            Choose File
+          </button>
+
+          <span class="file-name" *ngIf="fileName">
+            <mat-icon>check_circle</mat-icon>
+            {{ fileName }}
+          </span>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button class="cancel" (click)="close()">Cancel</button>
+    <button class="upload" (click)="upload()" [disabled]="!selectedFile">
+      Upload
+    </button>
+  </div>
+
+</div>

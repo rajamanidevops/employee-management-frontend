@@ -9,7 +9,7 @@ import { Department, NewDepartment } from '../models/department';
 })
 export class DepartmentService {
 
-  private readonly apiUrl = 'http://localhost:8080/api/departments';
+  private readonly apiUrl = 'http://localhost:8081/api/departments';
 
   constructor(private http: HttpClient) {}
 
@@ -28,4 +28,21 @@ export class DepartmentService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  // 📥 EXPORT EXCEL
+  exportExcel(): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/export`, {
+      responseType: 'blob'
+    });
+  }
+
+  // 📤 IMPORT EXCEL
+  importExcel(file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(`${this.apiUrl}/import`, formData);
+  }
+
 }
+

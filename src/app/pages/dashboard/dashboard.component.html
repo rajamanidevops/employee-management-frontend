@@ -1,52 +1,83 @@
 <div class="dashboard">
 
-  <!-- SUMMARY -->
-  <div class="summary">
-    <div class="summary-card blue">
-      <span>Total Employees</span>
-      <h2>{{ totalEmployees }}</h2>
+  <div *ngIf="role === 'ADMIN'">
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+
+      <div class="kpi-card total">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">groups</mat-icon>
+          <h3>Total Employees</h3>
+        </div>
+        <p>{{ totalEmployees }}</p>
+      </div>
+
+      <div class="kpi-card active">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">check_circle</mat-icon>
+          <h3>Active Employees</h3>
+        </div>
+        <p>{{ activeEmployees }}</p>
+      </div>
+
+      <div class="kpi-card inactive">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">cancel</mat-icon>
+          <h3>Inactive Employees</h3>
+        </div>
+        <p>{{ inactiveEmployees }}</p>
+      </div>
+
+      <div class="kpi-card new">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">person_add</mat-icon>
+          <h3>New This Month</h3>
+        </div>
+        <p>{{ newEmployeesThisMonth }}</p>
+      </div>
+
+      <div class="kpi-card department">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">apartment</mat-icon>
+          <h3>Departments</h3>
+        </div>
+        <p>{{ totalDepartments }}</p>
+      </div>
+
+      <div class="kpi-card progress">
+        <div class="kpi-header">
+          <mat-icon class="kpi-icon">analytics</mat-icon>
+          <h3>Avg Profile Completion</h3>
+        </div>
+        <p>{{ avgProfileCompletion }}%</p>
+      </div>
+
     </div>
 
-    <div class="summary-card green">
-      <span>Total Departments</span>
-      <h2>{{ totalDepartments }}</h2>
-    </div>
-  </div>
+    <!-- CHARTS -->
+    <div class="chart-grid">
 
-  <!-- DEPARTMENT COUNTS -->
- <div class="dept-row">
-  <div class="dept-card" *ngFor="let dept of departmentKeys">
-    <div class="dept-name">{{ dept }}</div>
+      <!-- BAR CHART CARD -->
+      <div class="chart-card">
+        <h3>Employees by Department</h3>
+        <div class="chart-body">
+          <canvas #deptCanvas></canvas>
+        </div>
+      </div>
 
-    <div class="dept-count">
-      {{ employeesByDepartment[dept] }}
-      {{ employeesByDepartment[dept] === 1 ? 'Employee' : 'Employees' }}
+      <!-- DOUGHNUT CHART CARD -->
+      <div class="chart-card">
+        <h3>Active vs Inactive</h3>
+        <div class="chart-body">
+          <canvas #statusCanvas></canvas>
+        </div>
+      </div>
+
     </div>
+
   </div>
 </div>
-
-
-  <!-- CHARTS -->
-  <div class="charts">
-    <div class="chart-card pie-card">
-      <h4>Employees by Department</h4>
-      <div class="pie-box">
-        <canvas id="pieChart"></canvas>
-      </div>
-    </div>
-
-    <div class="chart-card bar-card">
-      <h4>Employees by Department</h4>
-      <div class="bar-box">
-        <canvas id="barChart"></canvas>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-
-
 
 
 

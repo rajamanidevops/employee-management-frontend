@@ -1,42 +1,105 @@
 <div class="layout">
+
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="brand"><h2 class="logo">EMS</h2></div>
+    <div class="brand">
+      <h2 class="logo">EMS</h2>
+    </div>
 
     <nav class="nav-links">
-      <a routerLink="/app/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+
+      <!-- ADMIN ONLY -->
+      <a *ngIf="isAdmin"
+         routerLink="/app/dashboard"
+         routerLinkActive="active">
         <i class="fa-solid fa-chart-line"></i>
         <span>Dashboard</span>
       </a>
 
-      <a routerLink="/app/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <!-- ADMIN + USER -->
+      <a routerLink="/app/profile"
+         routerLinkActive="active">
         <i class="fa-solid fa-user"></i>
         <span>Profile</span>
       </a>
 
-      <a routerLink="/app/configuration/employee" routerLinkActive="active">
-        <i class="fa-solid fa-gear"></i>
-        <span>Config</span>
+      <!-- CHATBOT -->
+      <a (click)="toggleChatbot()" class="chatbot-link">
+        <i class="fa-solid fa-robot"></i>
+        <span>Chatbot</span>
       </a>
+
+      <!-- ADMIN ONLY -->
+      <a *ngIf="isAdmin"
+         routerLink="/app/configuration/employee"
+         routerLinkActive="active">
+        <i class="fa-solid fa-gear"></i>
+        <span>Configuration</span>
+      </a>
+
+<!-- 🛡️ ADMIN ATTENDANCE -->
+<a *ngIf="isAdmin"
+   routerLink="/app/attendance"
+   routerLinkActive="active">
+  <i class="fa-solid fa-clock"></i>
+  <span>Attendance</span>
+</a>
+
+<!-- 👤 USER ATTENDANCE -->
+<a *ngIf="!isAdmin"
+   routerLink="/app/my-attendance"
+   routerLinkActive="active">
+  <i class="fa-solid fa-calendar-check"></i>
+  <span>Attendance</span>
+</a>
+
+
+<!-- 👔 MANAGER APPROVAL -->
+<a *ngIf="isManager === true" routerLink="/app/manager/approvals"
+   routerLinkActive="active">
+  <i class="fa-solid fa-user-check"></i>
+  <span>Manager Approval</span>
+</a>
+
+<a *ngIf="isManager"
+   routerLink="/app/manager/attendance">
+  <i class="fa-solid fa-users"></i>
+  <span>Team Attendance</span>
+</a>
+
     </nav>
 
     <div class="sidebar-footer">© 2026 EMS</div>
   </aside>
 
+  <!-- MAIN AREA -->
   <div class="main">
+
+    <!-- TOP BAR -->
     <header class="topbar">
       <span class="brand-text">Employee Management System</span>
 
       <div class="top-right">
         <img
-          [src]="profileImage || 'assets/default-avatar.png'"
+          [src]="profileImage"
+          alt="Profile"
           class="profile-img"
         />
-        <button class="logout-btn" (click)="logout()">Logout</button>
+        <button class="logout-btn" (click)="logout()">
+          Logout
+        </button>
       </div>
     </header>
 
+    <!-- CONTENT -->
     <div class="content">
       <router-outlet></router-outlet>
     </div>
+
   </div>
+
+  <!-- FLOATING CHATBOT -->
+  <app-chatbot #chatbot></app-chatbot>
+
+
 </div>

@@ -1,0 +1,139 @@
+<div class="personal-container">
+
+<!-- CONTACT DETAILS -->
+
+<h3 class="section-title">Contact Details</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Personal Email</label>
+<input [(ngModel)]="personal.personalEmail" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Emergency Contact Name</label>
+<input [(ngModel)]="personal.emergencyContactName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Emergency ISD Code</label>
+<input [(ngModel)]="personal.emergencyIsdCode" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Emergency Contact Number</label>
+<input [(ngModel)]="personal.emergencyContactNumber" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Relation</label>
+<input [(ngModel)]="personal.emergencyRelation" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- PRESENT ADDRESS -->
+
+<h3 class="section-title">Present Address</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Address</label>
+<input [(ngModel)]="personal.currentAddress" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Country</label>
+<input [(ngModel)]="personal.currentCountry" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>State</label>
+<input [(ngModel)]="personal.currentState" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>City</label>
+<input [(ngModel)]="personal.currentCity" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Pincode</label>
+<input [(ngModel)]="personal.currentPin" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- PERMANENT ADDRESS -->
+
+<h3 class="section-title">Permanent Address</h3>
+
+<div class="checkbox-row">
+
+<label>
+<input
+type="checkbox"
+[(ngModel)]="personal.sameAsPresent"
+(change)="copyAddress()"
+[disabled]="!editMode"
+/>
+Same as Present Address
+</label>
+
+</div>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Address</label>
+<input [(ngModel)]="personal.permanentAddress" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Country</label>
+<input [(ngModel)]="personal.permanentCountry" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>State</label>
+<input [(ngModel)]="personal.permanentState" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>City</label>
+<input [(ngModel)]="personal.permanentCity" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Pincode</label>
+<input [(ngModel)]="personal.permanentPin" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+<!-- BUTTONS -->
+
+<div class="action-buttons">
+
+<button
+class="edit-btn"
+*ngIf="!editMode"
+(click)="enableEdit()">
+Edit
+</button>
+
+<button
+class="save-btn"
+*ngIf="editMode"
+(click)="save()">
+Submit
+</button>
+
+</div>
+
+</div>

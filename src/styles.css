@@ -1,3 +1,5 @@
+
+
 body {
   background-color: #f5f7fb;
   font-family: Roboto, "Helvetica Neue", sans-serif;
@@ -51,7 +53,10 @@ mat-paginator {
   border-top: 1px solid #e5e7eb;
   margin-top: 8px;
 }
-
 html, body {
-  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* 🚫 remove page scrollbar */
 }
+/* 🔥 GLOBAL PAGE CONTAINER */
+

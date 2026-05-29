@@ -1,0 +1,194 @@
+<div class="manager-container">
+
+<!-- HEADER -->
+<div class="header">
+  <h2>Manager Leave Approval</h2>
+  <p class="subtitle">Review and manage leave requests from your team</p>
+</div>
+
+<!-- STATS CARDS -->
+<div class="stats">
+  <div class="card pending">
+    <div class="card-top">
+      <div class="icon pending-icon">
+  <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M12 7v6l4 2" stroke="white" stroke-width="2" fill="none"/>
+  </svg>
+</div>
+      <span>Pending Leaves</span>
+    </div>
+    <h3>{{ summary.pending }}</h3>
+    <small>Waiting for approval</small>
+  </div>
+
+  <div class="card approved">
+    <div class="card-top">
+      <div class="icon approved-icon">
+  <svg viewBox="0 0 24 24">
+    <path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2" fill="none"/>
+  </svg>
+</div>
+      <span>Approved Leaves</span>
+    </div>
+    <h3>{{ summary.approved }}</h3>
+    <small>This month</small>
+  </div>
+
+  <div class="card rejected">
+    <div class="card-top">
+      <div class="icon rejected-icon">
+  <svg viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6l-12 12" stroke="white" stroke-width="2"/>
+  </svg>
+</div>
+      <span>Rejected Leaves</span>
+    </div>
+    <h3>{{ summary.rejected }}</h3>
+    <small>This month</small>
+  </div>
+
+<div class="card team" (click)="openTeamMembers()" style="cursor: pointer;">
+
+  <div class="card-top">
+    <div class="icon team-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="3" stroke="white" stroke-width="2"/>
+        <path d="M4 20c0-3.5 4-6 8-6s8 2.5 8 6"
+              stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <span>Team Members</span>
+  </div>
+
+  <h3>{{ summary.teamMembers }}</h3>
+  <small>Total members</small>
+
+</div>
+</div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+      <option value="ALL">All Status</option>
+      <option value="PENDING">Pending</option>
+      <option value="APPROVED">Approved</option>
+      <option value="REJECTED">Rejected</option>
+    </select>
+
+    <select [(ngModel)]="selectedType" (change)="applyFilters()">
+      <option value="ALL">All Leave Types</option>
+      <option value="CL">CL</option>
+      <option value="SL">SL</option>
+      <option value="EL">EL</option>
+    </select>
+
+    <input type="date" [(ngModel)]="fromDate" (change)="applyFilters()">
+    <input type="date" [(ngModel)]="toDate" (change)="applyFilters()">
+    <button class="clear-btn" (click)="clearFilters()">Clear Filters</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+
+    
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Leave Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let leave of filteredLeaves | slice:(page-1)*pageSize:page*pageSize">
+          <td>{{ leave.email }}</td>
+          <td><span class="badge type">{{ leave.leaveType }}</span></td>
+          <td>{{ leave.fromDate }}</td>
+          <td>{{ leave.toDate }}</td>
+          <td>{{ leave.reason }}</td>
+          <td>
+            <span class="badge" [ngClass]="leave.status.toLowerCase()">
+              {{ leave.status }}
+            </span>
+          </td>
+   <td *ngIf="leave.status === 'PENDING'" class="actions">
+  <button
+    class="approve"
+    (click)="approveLeave(leave.id)">
+    ✔ Approve
+  </button>
+
+ <button class="reject" (click)="openReject(leave.id)">
+  ✖ Reject
+</button>
+</td>
+          <td *ngIf="leave.status !== 'PENDING'">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination">
+    <button (click)="page = page - 1" [disabled]="page === 1">Previous</button>
+    <span>Page {{ page }}</span>
+    <button (click)="page = page + 1"
+      [disabled]="page * pageSize >= filteredLeaves.length">
+      Next
+    </button>
+  </div>
+
+  <!-- TEAM MODAL -->
+<!-- TEAM MODAL -->
+<!-- TEAM MODAL -->
+ <!-- OVERLAY -->
+
+<app-team-members-popup
+  *ngIf="showTeamModal"
+  [managerEmpNo]="managerEmpNo"
+  [managerEmail]="managerEmail"
+  [allLeaves]="leaves"
+  (closePopup)="closeTeamMembers()">
+</app-team-members-popup>
+
+<!-- REJECT POPUP -->
+<div class="overlay" *ngIf="rejectPopup" (click)="closeReject()"></div>
+
+<div class="reject-modal" *ngIf="rejectPopup">
+  <div class="reject-box">
+
+    <div class="reject-header">
+      <h3>Reject Leave Request</h3>
+      <p>Please provide a clear reason for rejection</p>
+    </div>
+
+    <textarea
+      [(ngModel)]="rejectReason"
+      placeholder="Type rejection reason..."
+    ></textarea>
+
+    <div class="hint">
+      This will be visible to the employee
+    </div>
+
+    <div class="btn-row">
+      <button class="cancel" (click)="closeReject()">Cancel</button>
+      <button
+        class="submit"
+        (click)="confirmReject()"
+        [disabled]="!rejectReason.trim()"
+      >
+        Reject Leave
+      </button>
+    </div>
+
+  </div>
+</div>
+</div>

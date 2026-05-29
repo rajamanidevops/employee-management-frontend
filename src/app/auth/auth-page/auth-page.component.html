@@ -1,8 +1,6 @@
 <div class="auth-container">
   <div class="auth-card">
-
     <div class="auth-form">
-
       <h2>Welcome</h2>
 
       <!-- LOGIN -->
@@ -14,7 +12,8 @@
         <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
 
         <button class="action-btn" type="submit" [disabled]="loading || loginForm.invalid">
-          {{ loading ? 'Logging in...' : 'Login' }}
+          <span *ngIf="!loading">Login</span>
+          <span *ngIf="loading">Logging in...</span>
         </button>
 
         <div class="links">
@@ -33,7 +32,8 @@
         <input type="password" placeholder="Password" [(ngModel)]="regPassword" name="regPassword" required />
 
         <button class="action-btn" type="submit" [disabled]="loading || regForm.invalid">
-          {{ loading ? 'Registering...' : 'Register' }}
+          <span *ngIf="!loading">Register</span>
+          <span *ngIf="loading">Registering...</span>
         </button>
 
         <div class="links">
@@ -41,7 +41,7 @@
         </div>
       </form>
 
-      <!-- FORGOT -->
+      <!-- FORGOT PASSWORD -->
       <form *ngIf="mode === 'forgot'" (ngSubmit)="forgotPassword()" #forgotForm="ngForm">
         <div class="msg" *ngIf="successMessage">{{ successMessage }}</div>
         <div class="err" *ngIf="errorMessage">{{ errorMessage }}</div>
@@ -51,22 +51,23 @@
         <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
 
         <button class="action-btn" type="submit" [disabled]="loading || forgotForm.invalid">
-          {{ loading ? 'Resetting...' : 'Reset Password' }}
+          <span *ngIf="!loading">Reset Password</span>
+          <span *ngIf="loading">Resetting...</span>
         </button>
 
         <div class="links">
           <a (click)="switchMode('login')">Back to Login</a>
         </div>
       </form>
-
     </div>
 
     <div class="auth-art">
       <h3>Employee Management System</h3>
     </div>
-
   </div>
 </div>
+
+
 
 
 

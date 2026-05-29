@@ -12,25 +12,23 @@ h2.dialog-title {
   font-weight: 600;
 }
 
-/* Toolbar: Search left, Add right */
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
-  gap: 10px;
+  gap: 15px;
 }
 
-/* SEARCH */
 .search-field {
-  width: 230px;        /* reduced width */
-  height: 45px;        /* reduce height */
-  padding: 10px;
-  border-radius: 6px;
+  width: 250px;
+  
 }
 
-.add-btn {
-  white-space: nowrap;
+.action-menu {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 /* Table Styling */
@@ -62,3 +60,35 @@ td.mat-cell {
   justify-content: flex-end;
 }
 
+.right-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.action-menu {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Ensure perfect circular centered icons */
+.action-menu button[mat-fab] {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.action-menu button[mat-fab]:hover {
+  transform: scale(1.08);
+}
+
+/* Icon center fix */
+.action-menu mat-icon {
+  font-size: 20px;
+}

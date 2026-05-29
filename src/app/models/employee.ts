@@ -1,8 +1,22 @@
 export interface Employee {
-  id?: number;          // DB ID (hidden)
-  empNo: number;        // USER INPUT
+  id?: number;
+
+  empNo: string;
   name: string;
   email: string;
-  departmentId?: number;
+
+  // 🔹 STATUS
+  active?: boolean;
+
+  // 🔹 RELATIONS (DISPLAY)
   departmentName?: string;
+  role?: string;
+
+  managerName?: string;
+  managerEmpNo?: string;
+  managerEmail?: string; 
+
+  // 🔹 DATES
+  dateOfJoining?: string;
+  dateOfLeaving?: string;   // ✅ ADD THIS
 }

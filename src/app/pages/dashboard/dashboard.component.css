@@ -1,161 +1,209 @@
-/* MAIN CONTAINER */
+/* ================= ROOT ================= */
 .dashboard {
-  height: calc(100vh - 64px);
-  padding: 12px;
-  background: #f4f6f9;
-
-  display: grid;
-  grid-template-rows:
-    90px
-    60px
-    1fr;
-
-  gap: 10px;
-  overflow: hidden;
+  padding: 20px 24px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
-/* ================= SUMMARY ================= */
-.summary {
+/* ================= KPI GRID ================= */
+.kpi-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
-.summary-card {
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= KPI CARD ================= */
+.kpi-card {
   border-radius: 14px;
-  padding: 14px 18px;
+  padding: 12px 14px;
+  min-height: 84px;
+
+  /* ✅ STRONG BORDER */
+
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 8px 22px rgba(15, 23, 42, 0.1);
+
+
+  transition: box-shadow 0.25s ease;
+
+  position: relative;
+  overflow: hidden;
   color: #fff;
+
+  /* ❌ NOT CLICKABLE */
+  cursor: default;
+  user-select: none;
+}
+
+/* hover (no movement) */
+.kpi-card:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+/* ================= KPI HEADER ================= */
+.kpi-header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.summary-card span {
-  font-size: 13px;
-}
-
-.summary-card h2 {
-  margin: 4px 0 0;
-  font-size: 28px;
-}
-
-.blue {
-  background: linear-gradient(135deg, #2196f3, #1976d2);
-}
-
-.green {
-  background: linear-gradient(135deg, #4caf50, #388e3c);
-}
-
-/* ================= DEPARTMENT CARDS ================= */
-.dept-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
-}
-
-.dept-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 6px 8px;
-
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-
-  height: 48px;              /* 🔥 FIX HEIGHT */
-  box-shadow: 0 2px 6px rgba(0,0,0,.08);
-  border-left: 4px solid #2196f3;
+  gap: 6px;
+  margin-bottom: 6px;
+  position: relative;
 }
 
-/* text */
-.dept-name {
-  font-weight: 700;
-  font-size: 12px;
-  color: #333;
-  line-height: 1;
+.kpi-header mat-icon {
+  font-size: 20px;
 }
 
-.dept-count {
-  font-size: 11px;
-  color: #666;
-  line-height: 1;
+/* ================= BADGE ================= */
+.kpi-header .badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+  pointer-events: none;
 }
 
-/* color variation */
-.dept-card:nth-child(2n) { border-left-color: #4caf50; }
-.dept-card:nth-child(3n) { border-left-color: #fb8c00; }
-.dept-card:nth-child(4n) { border-left-color: #9c27b0; }
-.dept-card:nth-child(5n) { border-left-color: #03a9f4; }
-
-
-/* ================= CHART AREA ================= */
-.charts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  min-height: 0;
-}
-
-/* CHART CARD */
-.chart-card {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 6px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  height: 82%;
-  overflow: hidden;
-
-  /* 🔥 BORDER */
-  border: 1px solid #e0e0e0;
-}
-
-.chart-card:first-child {
-  border-color: #2196f3; /* pie */
-}
-
-.chart-card:last-child {
-  border-color: #4caf50; /* bar */
-}
-
-.chart-card h4 {
-  margin: 4px 0 6px;
+/* ================= KPI TEXT ================= */
+.kpi-card h3 {
   font-size: 12px;
   font-weight: 600;
-  text-align: center;
-  color: #333;
+  margin: 0;
 }
 
-/* ================= PIE CHART ================= */
-.pie-box {
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 1 / 1;   /* 🔥 ALWAYS ROUND */
-  margin: auto;
+.kpi-card p {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ================= KPI GRADIENT COLORS ================= */
+.kpi-card.total {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.kpi-card.active {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.kpi-card.inactive {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.kpi-card.new {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.kpi-card.department {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+.kpi-card.progress {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+}
+
+/* ================= LIGHT SHINE EFFECT ================= */
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.kpi-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* ================= CHART GRID ================= */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= CHART CARD ================= */
+.chart-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px;
+
+  /* ✅ CLEAN BORDER */
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  height: 340px;
 
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  transition: all 0.25s ease;
 }
 
-/* ================= BAR CHART ================= */
-.bar-box {
-  width: 100%;
-  height: 250px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.chart-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
 }
 
-/* CANVAS */
-canvas {
+/* title */
+.chart-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+/* ================= CHART BODY (IMPORTANT) ================= */
+.chart-body {
+  flex: 1;
+  position: relative;
+  min-height: 240px;
+}
+
+/* ================= CANVAS ================= */
+.chart-body canvas {
   width: 100% !important;
   height: 100% !important;
+}
+
+/* ================= RESPONSIVE TEXT ================= */
+@media (max-width: 768px) {
+  .kpi-card p {
+    font-size: 20px;
+  }
+
+  .kpi-card h3 {
+    font-size: 11px;
+  }
 }

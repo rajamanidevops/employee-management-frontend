@@ -1,173 +1,198 @@
 import {
   Component,
+  OnInit,
   AfterViewInit,
   OnDestroy,
-  ChangeDetectorRef
+  ElementRef,
+  ViewChild
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DashboardService } from './dashboard.service';
-import Chart from 'chart.js/auto';
+import { HttpClient } from '@angular/common/http';
+import { MatIconModule } from '@angular/material/icon';
+import { Chart, registerables } from 'chart.js';
+import { Subscription } from 'rxjs';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
+
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements AfterViewInit, OnDestroy {
+export class DashboardComponent
+  implements OnInit, AfterViewInit, OnDestroy {
 
+  private apiUrl = 'http://localhost:8081/api/dashboard';
+  private sub?: Subscription;
+
+  role: 'ADMIN' | 'USER' = 'ADMIN';
+
+  // ================= KPI VALUES =================
   totalEmployees = 0;
+  activeEmployees = 0;
+  inactiveEmployees = 0;
+  newEmployeesThisMonth = 0;
+  avgProfileCompletion = 0;
   totalDepartments = 0;
 
-  employeesByDepartment: Record<string, number> = {};
-  departmentKeys: string[] = [];
+  // ================= FLAGS =================
+  private viewReady = false;
+  private dataReady = false;
 
-  pieChart?: Chart;
-  barChart?: Chart;
+  // ================= CHART DATA =================
+  private departmentData: Record<string, number> = {};
 
-  readonly colors = [
-    '#2196F3',
-    '#4CAF50',
-    '#FF9800',
-    '#E91E63',
-    '#9C27B0',
-    '#00BCD4',
-    '#795548',
-    '#607D8B'
-  ];
+  // ================= CHARTS =================
+  private deptChart?: Chart;
+  private statusChart?: Chart;
+
+  // ================= CANVAS =================
+  @ViewChild('deptCanvas') deptCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('statusCanvas') statusCanvas!: ElementRef<HTMLCanvasElement>;
 
   constructor(
-    private dashboardService: DashboardService,
-    private cdr: ChangeDetectorRef
-  ) {}
+  private http: HttpClient,
+  private router: Router
+) {}
 
-  /* 🔥 IMPORTANT: load data after view is ready */
+  // ✅ ALWAYS LOAD ON INIT
+ngOnInit(): void {
+  this.resetState();
+  this.loadDashboard();
+
+  this.router.events
+    .pipe(filter(event => event instanceof NavigationEnd))
+    .subscribe(() => {
+      this.resetState();
+      this.loadDashboard();
+    });
+}
+  // ✅ VIEW READY
   ngAfterViewInit(): void {
-    this.loadDashboard();
+    this.viewReady = true;
+    this.tryInitCharts();
   }
 
   ngOnDestroy(): void {
+    this.sub?.unsubscribe();
     this.destroyCharts();
   }
 
-  private loadDashboard(): void {
-    this.dashboardService.getDashboardData().subscribe({
-      next: (data) => {
-        this.totalEmployees = data.totalEmployees;
-        this.totalDepartments = data.totalDepartments;
+  // ================= RESET =================
+  private resetState(): void {
+    this.dataReady = false;
+    this.departmentData = {};
+    this.destroyCharts();
+  }
 
-        this.employeesByDepartment = data.employeesByDepartment || {};
-        this.departmentKeys = Object.keys(this.employeesByDepartment);
+  private destroyCharts(): void {
+    this.deptChart?.destroy();
+    this.statusChart?.destroy();
+    this.deptChart = undefined;
+    this.statusChart = undefined;
+  }
 
-        /* Ensure DOM updates before chart render */
-        this.cdr.detectChanges();
+  // ================= API =================
+private loadDashboard(): void {
+  this.sub = this.http.get<any>(this.apiUrl).subscribe({
+    next: (data) => {
+      console.log('DASHBOARD DATA:', data); // 👈 ADD THIS
 
-        /* Small delay avoids blank chart issue */
-        setTimeout(() => this.renderCharts(), 0);
+      this.totalEmployees = data.totalEmployees ?? 0;
+      this.activeEmployees = data.activeEmployees ?? 0;
+      this.inactiveEmployees = data.inactiveEmployees ?? 0;
+      this.newEmployeesThisMonth = data.newEmployeesThisMonth ?? 0;
+      this.avgProfileCompletion = data.avgProfileCompletion ?? 0;
+      this.totalDepartments = data.totalDepartments ?? 0;
+
+      this.departmentData = {};
+      Object.entries(data.employeesByDepartment || {}).forEach(
+        ([k, v]: any) => this.departmentData[k] = v
+      );
+
+      this.dataReady = true;
+      this.tryInitCharts();
+    },
+    error: (err) => console.error('DASHBOARD ERROR:', err)
+  });
+}
+  // ================= SAFE CHART INIT =================
+  private tryInitCharts(): void {
+    if (!this.viewReady || !this.dataReady) return;
+
+    // delay ensures DOM is stable (NO DOUBLE CLICK)
+    setTimeout(() => {
+      this.loadDepartmentChart();
+      this.loadStatusChart();
+    }, 0);
+  }
+
+  // ================= BAR CHART =================
+  private loadDepartmentChart(): void {
+    if (!this.deptCanvas) return;
+
+    this.deptChart?.destroy();
+
+    const labels = Object.keys(this.departmentData);
+    const values = Object.values(this.departmentData);
+
+    this.deptChart = new Chart(this.deptCanvas.nativeElement, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Employees',
+          data: values,
+          backgroundColor: '#2563eb',
+          borderColor: '#1e293b',
+          borderWidth: 2,
+          borderRadius: 8,
+          maxBarThickness: 40
+        }]
       },
-      error: (err) => {
-        console.error('Dashboard load failed', err);
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true }
+        }
       }
     });
   }
 
-  private renderCharts(): void {
-    this.destroyCharts();
+  // ================= DOUGHNUT CHART =================
+  private loadStatusChart(): void {
+    if (!this.statusCanvas) return;
 
-    const labels = this.departmentKeys;
-    const values = Object.values(this.employeesByDepartment);
+    this.statusChart?.destroy();
 
-    /* PIE CHART */
-    this.pieChart = new Chart('pieChart', {
-      type: 'pie',
+    this.statusChart = new Chart(this.statusCanvas.nativeElement, {
+      type: 'doughnut',
       data: {
-        labels,
+        labels: ['Active', 'Inactive'],
         datasets: [{
-          data: values,
-          backgroundColor: this.colors,
-          borderColor: 'black',
+          data: [this.activeEmployees, this.inactiveEmployees],
+          backgroundColor: ['#22c55e', '#ef4444'],
+          borderColor: '#1e293b',
           borderWidth: 2
         }]
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
-        aspectRatio: 1,   // 🔥 keeps perfect circle
+        maintainAspectRatio: false,
+        cutout: '70%',
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              color: '#000',
-              boxWidth: 14,
-              padding: 14,
-              font: { size: 12 }
-            }
-          },
-          tooltip: {
-            bodyFont: { size: 13 }
-          }
+          legend: { position: 'bottom' }
         }
       }
     });
-
-    /* BAR CHART */
-    this.barChart = new Chart('barChart', {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [{
-          data: values,
-          backgroundColor: this.colors,
-          borderColor: 'black',   // white border around bars
-          borderWidth: 1.5,
-          borderRadius: 6,
-          maxBarThickness: 28
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false, // 🔥 fills card height
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            bodyFont: { size: 13 }
-          }
-        },
-        scales: {
-          x: {
-            ticks: {
-              color: '#000',
-              font: { size: 11 }
-            },
-            grid: { display: false }
-          },
-          y: {
-            beginAtZero: true,
-            ticks: {
-              color: '#000',
-              stepSize: 1,
-              font: { size: 11 }
-            }
-          }
-        }
-      }
-    });
-  }
-
-  private destroyCharts(): void {
-    if (this.pieChart) {
-      this.pieChart.destroy();
-      this.pieChart = undefined;
-    }
-    if (this.barChart) {
-      this.barChart.destroy();
-      this.barChart = undefined;
-    }
-  }
-
-  trackByDept(_: number, dept: string): string {
-    return dept;
   }
 }
-

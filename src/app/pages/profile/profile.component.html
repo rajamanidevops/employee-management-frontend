@@ -1,142 +1,126 @@
-<div class="profile-wrapper" *ngIf="!loading">
- 
-  <div class="profile-container">
- 
-    <!-- ===== LEFT CARD : PHOTO ===== -->
-    <div class="photo-card">
- 
-      <div class="avatar-wrapper">
- 
-        <!-- SHOW IMAGE -->
-        <img
-          *ngIf="profileImageUrl; else letterAvatar"
-          [src]="profileImageUrl"
-          class="avatar-img"
-          alt="Profile Photo"
-        />
- 
-        <!-- LETTER AVATAR -->
-        <ng-template #letterAvatar>
-          <div class="avatar-letter">
-            {{ profile?.name?.charAt(0) || 'U' }}
-          </div>
-        </ng-template>
- 
-        <!-- UPLOAD FAB -->
-        <label class="fab upload-fab">
-          <input
-            type="file"
-            hidden
-            accept="image/*"
-            (change)="onPhotoSelected($event)"
-          />
-          📷
+<div class="profile-page">
+
+  <!-- HEADER CARD -->
+  <div class="profile-header-card">
+
+    <!-- LEFT: PROFILE IMAGE -->
+    <div class="profile-left">
+      <img
+        class="profile-avatar"
+        [src]="profileImageUrl || 'assets/default-profile.png'"
+        alt="Profile Photo"
+      />
+
+      <div class="avatar-actions">
+        <label class="btn primary" *ngIf="editMode || isAdminView">
+          Change Photo
+          <input type="file" hidden (change)="onImageSelected($event)" />
         </label>
- 
-        <!-- DELETE FAB -->
+
         <button
-          class="fab delete-fab"
-          *ngIf="profileImageUrl"
-          (click)="deletePhoto()"
+          class="btn danger"
+          *ngIf="profileImageUrl && (editMode || isAdminView)"
+          (click)="deleteImage()"
         >
-          🗑
+          Remove Photo
         </button>
- 
       </div>
- 
-      <!-- ✅ NAME & DESIGNATION UNDER IMAGE -->
-      <h3 class="profile-name">{{ profile.name }}</h3>
-      <p class="profile-designation">{{ profile.designation }}</p>
- 
     </div>
- 
-    <!-- ===== RIGHT CARD : DETAILS ===== -->
-    <div class="details-card">
- 
-      <p class="email">{{ profile.email }}</p>
- 
-      <div class="info-list">
-        <div class="info-item">
-          <span>Phone</span>
-          <p>{{ profile.phone || '-' }}</p>
-        </div>
- 
-        <div class="info-item">
-          <span>Designation</span>
-          <p>{{ profile.designation || '-' }}</p>
-        </div>
- 
-        <div class="info-item">
-          <span>Address</span>
-          <p>{{ profile.address || '-' }}</p>
-        </div>
+
+    <!-- RIGHT: PROFILE INFO -->
+    <div class="profile-right">
+      <div class="form-row">
+        <label>Name</label>
+        <input [(ngModel)]="profile.name" [disabled]="!editMode && !isAdminView" />
       </div>
- 
-      <button class="edit-btn" (click)="openEdit()">Edit Profile</button>
- 
+
+      <div class="form-row">
+        <label>Email</label>
+        <input [(ngModel)]="profile.email" disabled />
+      </div>
+
+      <div class="form-row">
+        <label>Phone</label>
+        <input [(ngModel)]="profile.phone" [disabled]="!editMode && !isAdminView" />
+      </div>
+
+      <div class="form-row">
+        <label>Address</label>
+        <input [(ngModel)]="profile.address" [disabled]="!editMode && !isAdminView" />
+      </div>
+
+      <div class="form-row">
+        <label>Designation</label>
+        <input [(ngModel)]="profile.designation" [disabled]="!editMode && !isAdminView" />
+      </div>
+
+      <div class="buttons">
+        <button *ngIf="!editMode && !isAdminView" (click)="enableEdit()">Edit</button>
+        <button *ngIf="!editMode && isAdminView" (click)="enableEdit()">Edit Employee</button>
+        <button *ngIf="editMode || isAdminView" (click)="saveProfile()">Save</button>
+      </div>
     </div>
- 
+
   </div>
- 
-  <!-- ===== EDIT MODAL ===== -->
-  <!-- ===== EDIT MODAL ===== -->
-<div class="modal-backdrop" *ngIf="showEdit">
- 
-  <div class="employee-modal">
- 
-    <!-- HEADER -->
-    <div class="employee-header">
-      <h3>Edit Profile</h3>
-      <span class="close" (click)="closeEdit()">×</span>
-    </div>
- 
-    <!-- BODY -->
-    <div class="employee-body">
-      <input
-        type="text"
-        placeholder="Name"
-        [(ngModel)]="profile.name"
-      />
- 
-      <input
-        type="text"
-        placeholder="Phone"
-        [(ngModel)]="profile.phone"
-      />
- 
-      <input
-        type="text"
-        placeholder="Designation"
-        [(ngModel)]="profile.designation"
-      />
- 
-      <input
-        type="text"
-        placeholder="Location"
-        [(ngModel)]="profile.address"
-      />
-    </div>
- 
-    <!-- FOOTER -->
-    <div class="employee-footer">
-      <button class="btn-cancel" (click)="closeEdit()">Cancel</button>
-      <button class="btn-save" (click)="saveProfile()">Save</button>
-    </div>
- 
+
+  <!-- TABS -->
+  <ul class="tabs">
+    <li (click)="switchTab('snapshot')" [class.active]="activeTab==='snapshot'">Snapshot</li>
+    <li (click)="switchTab('personal')" [class.active]="activeTab==='personal'">Personal</li>
+    <li (click)="switchTab('family')" [class.active]="activeTab==='family'">Family</li>
+    <li (click)="switchTab('professional')" [class.active]="activeTab==='professional'">Professional</li>
+    <li (click)="switchTab('education')" [class.active]="activeTab==='education'">Education</li>
+    <li (click)="switchTab('bank')" [class.active]="activeTab==='bank'">Bank</li>
+    <li (click)="switchTab('documents')" [class.active]="activeTab==='documents'">Documents</li>
+    <li (click)="switchTab('history')" [class.active]="activeTab==='history'">History</li>
+  </ul>
+
+  <!-- TAB CONTENT -->
+  <div class="tab-card">
+
+    <app-snapshot
+  [hidden]="activeTab !== 'snapshot'"
+  [email]="email"
+  [snapshot]="profile.snapshot">
+</app-snapshot>
+
+<app-personal
+  [hidden]="activeTab !== 'personal'"
+  [email]="email">
+</app-personal>
+
+<app-family
+  [hidden]="activeTab !== 'family'"
+  [email]="email">
+</app-family>
+
+<app-professional
+  [hidden]="activeTab !== 'professional'"
+  [email]="email">
+</app-professional>
+
+<app-education
+  [hidden]="activeTab !== 'education'"
+  [email]="email">
+</app-education>
+
+<app-bank
+  [hidden]="activeTab !== 'bank'"
+  [email]="email">
+</app-bank>
+
+<app-documents
+  [hidden]="activeTab !== 'documents'"
+  [email]="email">
+</app-documents>
+
+<app-history
+  [hidden]="activeTab !== 'history'"
+  [email]="email">
+</app-history>
   </div>
- 
+
 </div>
-
-
-
-
-
-
-
-
-
-
-
 
 
 

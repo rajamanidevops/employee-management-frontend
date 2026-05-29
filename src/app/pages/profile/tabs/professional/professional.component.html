@@ -1,0 +1,113 @@
+<div class="section">
+
+  <h2>Professional Details</h2>
+
+  <!-- SUCCESS MESSAGE -->
+  <p *ngIf="message" style="color: green; margin-bottom: 10px;">
+    {{ message }}
+  </p>
+
+  <!-- EXPERIENCE CARDS -->
+  <div class="cards">
+
+    <div class="card" *ngFor="let exp of experiences">
+
+      <div class="card-header">
+        <div class="company">
+          {{ exp.companyName || 'Company Name' }}
+        </div>
+        <div class="designation">
+          {{ exp.designation || 'Designation' }}
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="row">
+          <div class="field">
+            <label>From</label>
+            <input *ngIf="editMode" type="date" [(ngModel)]="exp.fromDate">
+            <span *ngIf="!editMode">{{ exp.fromDate }}</span>
+          </div>
+
+          <div class="field">
+            <label>To</label>
+            <input *ngIf="editMode" type="date" [(ngModel)]="exp.toDate">
+            <span *ngIf="!editMode">{{ exp.toDate }}</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Status</label>
+
+            <label *ngIf="editMode">
+              <input type="checkbox" [(ngModel)]="exp.currentlyWorking">
+              Currently Working
+            </label>
+
+            <span *ngIf="!editMode">
+              {{ exp.currentlyWorking ? 'Currently Working' : 'Past' }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DELETE -->
+      <div class="card-actions" *ngIf="editMode">
+        <button (click)="deleteExperience(exp.id)">Delete</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD EXPERIENCE -->
+  <div class="card add-card" *ngIf="editMode">
+
+    <h3>Add Experience</h3>
+
+    <div class="row">
+      <div class="field">
+        <label>Company</label>
+        <input [(ngModel)]="newExperience.companyName">
+      </div>
+
+      <div class="field">
+        <label>Designation</label>
+        <input [(ngModel)]="newExperience.designation">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>From</label>
+        <input type="date" [(ngModel)]="newExperience.fromDate">
+      </div>
+
+      <div class="field">
+        <label>To</label>
+        <input type="date" [(ngModel)]="newExperience.toDate">
+      </div>
+    </div>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="newExperience.currentlyWorking">
+      Currently Working
+    </label>
+
+    <button (click)="addExperience()">Add Experience</button>
+  </div>
+
+  <!-- BOTTOM BUTTONS -->
+  <div class="bottom-buttons">
+ <button *ngIf="!editMode" type="button" (click)="enableEdit()">Edit</button>
+<button
+  type="button"
+  *ngIf="editMode"
+  (click)="save()">
+  Save
+</button>
+  </div>
+
+</div>

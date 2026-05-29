@@ -1,0 +1,114 @@
+.attendance-page {
+  padding: 24px;
+  background: #f8fafc;
+  font-family: Inter, sans-serif;
+}
+
+/* HEADER */
+.header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.field label {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.field input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+/* ERROR */
+.error {
+  margin-bottom: 12px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* TABLE */
+.table-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* 🔥 key fix */
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f9fafb;
+  font-size: 13px;
+}
+
+.action-col {
+  width: 160px;
+}
+
+/* STATUS */
+.status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status.present {
+  background: #dcfce7;
+  color: #166534;
+}
+.status.absent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ACTIONS — FIXED INSIDE COLUMN */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.present {
+  background: #22c55e;
+  color: #fff;
+}
+
+.absent {
+  background: #ef4444;
+  color: #fff;
+}

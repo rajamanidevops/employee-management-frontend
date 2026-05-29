@@ -3,27 +3,59 @@
   <!-- Page Title -->
  
 
-  <!-- Toolbar -->
   <div class="toolbar">
-    <mat-form-field appearance="outline" class="search-field">
-      <mat-label>Search (Dept-ID / Name / Description)</mat-label>
-      <input
-        matInput
-        (keyup)="applyFilter($event)"
-        placeholder="Search..."
-      />
-    </mat-form-field>
+
+  <!-- SEARCH (KEEP SAME) -->
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search (Dept-ID / Name / Description)</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search..." />
+  </mat-form-field>
+
+  <!-- ACTION MENU GROUP -->
+  <div class="action-menu">
+
+ 
+
+  <!-- Download / Export -->
+  <button mat-fab color="accent" (click)="exportExcel()" matTooltip="Download Excel">
+    <mat-icon>download</mat-icon>
+  </button>
+
+  <!-- File Input -->
+  <input type="file" hidden #fileInput (change)="onFileSelected($event)" />
+
+  <!-- Choose File -->
+  <button mat-fab color="warn" (click)="fileInput.click()" matTooltip="Upload Excel">
+    <mat-icon>upload_file</mat-icon>
+  </button>
 
     <button
       mat-raised-button
+      color="basic"
+      *ngIf="selectedFile"
+      (click)="importExcel()"
+    >
+      Upload
+    </button>
+     <button
+      mat-raised-button
       color="primary"
-      class="add-btn"
       (click)="openAddDepartment()"
     >
-      Add Department
+      +Add
     </button>
+
   </div>
 
+</div>
+ 
+
+   
+
+
+  
+
+</div>
   <!-- Table Card -->
   <div class="table-card">
     <div class="table-scroll">
@@ -102,6 +134,5 @@
     </mat-paginator>
   </div>
 
-</div>
 
 

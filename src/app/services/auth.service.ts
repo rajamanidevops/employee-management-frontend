@@ -1,50 +1,56 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
+interface AuthResponse {
+  success: boolean;
+  message?: string;
+  token?: string | null;
+  role?: 'ADMIN' | 'USER';
+  email?: string; // optional if backend sends it
+}
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  private baseUrl = 'http://localhost:8080/api/auth';
+  private baseUrl = 'http://localhost:8081/api/auth';
 
   constructor(private http: HttpClient) {}
 
-  // 🔹 LOGIN
-  login(data: any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/login`, data);
+  login(payload: { email: string; password: string }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.baseUrl}/login`, payload)
+      .pipe(
+        tap(res => {
+          if (res.success) {
+            // Use email from request if backend doesn't return it
+            const email = payload.email.trim().toLowerCase();
+            const role = res.role || 'USER';
+
+            localStorage.setItem('email', email);
+            localStorage.setItem('role', role);
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('user', JSON.stringify({ email, role }));
+          }
+        })
+      );
   }
 
-  // 🔹 REGISTER
-  register(data: any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/register`, data);
+  register(payload: { name: string; email: string; password: string }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.baseUrl}/register`, payload);
   }
 
-  // 🔹 FORGOT PASSWORD
-  forgotPassword(data: any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/forgot-password`, data);
+  forgotPassword(payload: { email: string; newPassword: string; confirmPassword: string }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.baseUrl}/forgot-password`, payload);
   }
 
-  // 🔹 SAVE LOGGED-IN USER EMAIL
-  saveEmail(email: string): void {
-    localStorage.setItem('userEmail', email);
+  getEmail(): string { return localStorage.getItem('email') || ''; }
+  getRole(): 'ADMIN' | 'USER' | '' {
+    const role = localStorage.getItem('role'); 
+    return role === 'ADMIN' || role === 'USER' ? role : '';
   }
 
-  // 🔹 GET LOGGED-IN USER EMAIL
-  getEmail(): string {
-    return localStorage.getItem('userEmail') || '';
-  }
-
-  // 🔹 LOGOUT
-  logout(): void {
-    localStorage.removeItem('userEmail');
-  }
-
-  // 🔹 CHECK LOGIN STATUS
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem('userEmail');
-  }
+  isAdmin(): boolean { return this.getRole() === 'ADMIN'; }
+  isUser(): boolean { return this.getRole() === 'USER'; }
+  isLoggedIn(): boolean { return localStorage.getItem('isLoggedIn') === 'true'; }
+  logout(): void { localStorage.clear(); }
 }
-
-

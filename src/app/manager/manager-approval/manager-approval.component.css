@@ -1,0 +1,571 @@
+.manager-container {
+  padding: 24px;
+  background: #f8fafc;
+  font-family: Inter, sans-serif;
+}
+
+/* HEADER */
+.header h2 {
+  margin: 0;
+}
+.subtitle {
+  color: #6b7280;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+}
+
+.card .icon {
+  font-size: 26px;
+}
+
+.pending { border-left: 4px solid #f59e0b; }
+.approved { border-left: 4px solid #22c55e; }
+.rejected { border-left: 4px solid #ef4444; }
+.team { border-left: 4px solid #3b82f6; }
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters select,
+.filters input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+/* TABLE */
+.table-wrapper {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+th {
+  text-align: left;
+  background: #f9fafb;
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+/* FORCE TABLE TO RESPECT WIDTH */
+table {
+  width: 100%;
+  table-layout: fixed; /* 🔥 key fix */
+}
+.table-wrapper {
+  width: 100%;
+  overflow-x: hidden; /* 🔥 */
+}
+
+table {
+  width: 100%;
+  table-layout: fixed; /* 🔥 */
+}
+th:last-child,
+td:last-child {
+  width: 160px;
+  max-width: 160px;
+  text-align: center;
+}
+
+/* ACTIONS COLUMN */
+td.actions {
+  width: 160px;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ACTION BUTTONS SIDE-BY-SIDE */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+/* BADGES */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.type {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  min-width: 70px;
+}
+button.approve {
+  background: #22c55e;
+  color: #fff;
+}
+
+button.reject {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+.card:hover {
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+.clear-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+}
+
+.card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.card small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.bg-warning { background: #fff7ed; color: #f97316; }
+.bg-success { background: #ecfdf5; color: #16a34a; }
+.bg-danger  { background: #fef2f2; color: #dc2626; }
+.bg-info    { background: #eff6ff; color: #2563eb; }
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pagination button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-size: 13px;
+  color: #374151;
+}
+
+
+
+/* STATS CONTAINER */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+/* TOP SECTION */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* COUNT */
+.card h3 {
+  font-size: 32px;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+
+/* SUBTEXT */
+.card small {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ICON BASE */
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+/* ICON COLORS */
+.pending-icon {
+  background: linear-gradient(135deg, #ffb703, #ffd166);
+}
+
+.approved-icon {
+  background: linear-gradient(135deg, #06d6a0, #52e5b8);
+}
+
+.rejected-icon {
+  background: linear-gradient(135deg, #ef476f, #ff758f);
+}
+
+.team-icon {
+  background: linear-gradient(135deg, #118ab2, #4dabf7);
+}
+
+/* TEXT COLORS */
+.pending h3 { color: #ff9f1c; }
+.approved h3 { color: #06d6a0; }
+.rejected h3 { color: #ef476f; }
+.team h3 { color: #118ab2; }
+
+/* =========================
+   MODERN HR TEAM MODAL
+========================= */
+
+/* OVERLAY (glass effect) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 1100;
+}
+
+/* MODAL */
+.team-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  max-width: 96%;
+  height: 300px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* HEADER */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* BODY */
+.modal-body {
+  display: flex;
+  height: 100%;
+  background: #f8fafc;
+}
+
+/* ================= LEFT PANEL ================= */
+.team-list {
+  width: 33%;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+}
+
+.team-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  transition: 0.2s;
+}
+
+.team-item:hover {
+  background: #f1f5ff;
+}
+
+.team-item.active {
+  background: #e0e7ff;
+  border-left: 4px solid #2563eb;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* text */
+.team-item b {
+  display: block;
+  font-size: 14px;
+  color: #111827;
+}
+
+.team-item small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* mini stats */
+.mini-stats {
+  margin-top: 4px;
+}
+
+.mini-stats span {
+  font-size: 11px;
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.g { color: #16a34a; }
+.y { color: #f59e0b; }
+.r { color: #ef4444; }
+
+/* ================= REJECT POPUP ================= */
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+/* ================= MODAL ================= */
+.reject-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  animation: pop 0.25s ease;
+}
+
+/* POP ANIMATION */
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= BOX ================= */
+.reject-box {
+  width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* HEADER */
+.reject-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.reject-header p {
+  margin: 6px 0 14px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* TEXTAREA */
+.reject-box textarea {
+  width: 90%;
+  height: 70px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.reject-box textarea:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* HINT */
+.hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+/* BUTTON ROW */
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* BUTTON BASE */
+.btn-row button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* CANCEL */
+.btn-row .cancel {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn-row .cancel:hover {
+  background: #e5e7eb;
+}
+
+/* SUBMIT */
+.btn-row .submit {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-row .submit:hover {
+  background: #dc2626;
+}
+
+/* DISABLED STATE */
+.btn-row .submit:disabled {
+  background: #fca5a5;
+  cursor: not-allowed;
+}

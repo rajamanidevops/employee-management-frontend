@@ -1,0 +1,88 @@
+<div class="export-dialog">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Export Employees</h2>
+    <button class="close-btn" (click)="close()">✖</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- EMPLOYEE TYPE -->
+    <div class="section">
+      <h3>Employee Type</h3>
+
+      <label>
+        <input type="radio" [(ngModel)]="active" [value]="undefined"> All
+      </label>
+
+      <label>
+        <input type="radio" [(ngModel)]="active" [value]="true"> Active
+      </label>
+
+      <label>
+        <input type="radio" [(ngModel)]="active" [value]="false"> Inactive
+      </label>
+    </div>
+
+    <hr>
+
+    <!-- DATE -->
+<!-- DATE RANGE -->
+<div class="section">
+  <h3>Date Range (DOJ)</h3>
+
+  <div class="date-row">
+
+    <div class="date-field">
+      <label>From Date</label>
+      <input
+      type="date"
+      [(ngModel)]="fromDate"
+      (ngModelChange)="onFromDateChange()"
+       />
+    </div>
+
+    <div class="date-field">
+      <label>To Date</label>
+      <input
+       type="date"
+       [(ngModel)]="toDate"
+       [min]="fromDate"
+      />
+    </div>
+
+  </div>
+</div>
+
+    <hr>
+
+    <!-- QUICK FILTER -->
+    <div class="section">
+      <h3>Quick Filters</h3>
+
+     <div class="chips">
+
+  <button (click)="setQuick('TODAY')" [class.active]="quickFilter==='TODAY'">Today</button>
+
+  <button (click)="setQuick('THIS_WEEK')" [class.active]="quickFilter==='THIS_WEEK'">This Week</button>
+
+  <button (click)="setQuick('THIS_MONTH')" [class.active]="quickFilter==='THIS_MONTH'">This Month</button>
+
+  <button (click)="setQuick('THIS_YEAR')" [class.active]="quickFilter==='THIS_YEAR'">This Year</button>
+
+  <button (click)="setQuick('ALL')" [class.active]="quickFilter==='ALL'">All</button>
+
+</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button class="cancel" (click)="close()">Cancel</button>
+    <button class="download" (click)="download()">Download Excel</button>
+  </div>
+
+</div>

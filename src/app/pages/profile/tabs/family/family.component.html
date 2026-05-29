@@ -1,0 +1,76 @@
+<div class="family-container">
+
+<!-- ================= PARENT DETAILS ================= -->
+
+<h3 class="section-title">Parent Details</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Father Name</label>
+<input [(ngModel)]="family.fatherName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Father DOB</label>
+<input type="date" [(ngModel)]="family.fatherDob" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Mother Name</label>
+<input [(ngModel)]="family.motherName" [disabled]="!editMode">
+</div>
+
+<div class="form-row">
+<label>Mother DOB</label>
+<input type="date" [(ngModel)]="family.motherDob" [disabled]="!editMode">
+</div>
+
+</div>
+
+
+
+<!-- ================= MARITAL DETAILS ================= -->
+
+<h3 class="section-title">Marital Details</h3>
+
+<div class="grid">
+
+<div class="form-row">
+<label>Marital Status</label>
+
+<select [(ngModel)]="family.maritalStatus" [disabled]="!editMode">
+<option value="">Select</option>
+<option value="Single">Single</option>
+<option value="Married">Married</option>
+<option value="Divorced">Divorced</option>
+<option value="Widowed">Widowed</option>
+</select>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= ACTION BUTTONS ================= -->
+
+<div class="action-buttons">
+
+<button
+class="edit-btn"
+*ngIf="!editMode"
+(click)="enableEdit()">
+Edit
+</button>
+
+<button
+class="save-btn"
+*ngIf="editMode"
+(click)="save()">
+Submit
+</button>
+
+</div>
+
+</div>

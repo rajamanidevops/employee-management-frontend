@@ -1,0 +1,399 @@
+<div class="dashboard-container">
+
+  <!-- HEADER -->
+<div class="top-header">
+  <div class="header-left">
+    <div class="logo-box">📊</div>
+
+    <div>
+      <h2>Admin Attendance Dashboard</h2>
+      <p>HR Management System • Real-time workforce analytics</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+  <div class="date-box">
+  📅 {{ todayDate | date:'fullDate' }} <br>
+  ⏰ {{ todayDate | date:'shortTime' }}
+</div>
+  </div>
+</div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+
+  <div class="kpi-card green">
+  <div class="kpi-icon">👥</div>
+
+  <div class="kpi-text">
+    <h4>Total Employees</h4>
+    <h2>{{ summary.totalEmployees }}</h2>
+  </div>
+</div>
+
+<div class="kpi-card blue">
+  <div class="kpi-icon">🏢</div>
+
+  <div class="kpi-text">
+    <h4>Departments</h4>
+    <h2>{{ departments.length }}</h2>
+  </div>
+</div>
+
+<div class="kpi-card green">
+  <div class="kpi-icon">✔</div>
+
+  <div class="kpi-text">
+    <h4>Present Today</h4>
+    <h2>{{ summary.present }}</h2>
+  </div>
+</div>
+
+<div class="kpi-card red">
+  <div class="kpi-icon">❌</div>
+
+  <div class="kpi-text">
+    <h4>Absent Today</h4>
+    <h2>{{ summary.absent }}</h2>
+  </div>
+</div>
+
+<div class="kpi-card blue">
+  <div class="kpi-icon">📝</div>
+
+  <div class="kpi-text">
+    <h4>Leave Today</h4>
+    <h2>{{ summary.leave }}</h2>
+  </div>
+</div>
+
+<div class="kpi-card orange">
+  <div class="kpi-icon">⏰</div>
+
+  <div class="kpi-text">
+    <h4>Late Today</h4>
+    <h2>{{ summary.late }}</h2>
+  </div>
+</div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT -->
+    <div class="card">
+      <h3>Attendance Records</h3>
+
+  <div class="filter-row">
+
+  <!-- Search Employee / Email -->
+
+<input type="date" [(ngModel)]="fromDate" (change)="onDateChange()" />
+<input type="date" [(ngModel)]="toDate" (change)="onDateChange()" />
+<input
+  type="text"
+  placeholder="Search employee or email..."
+  [(ngModel)]="searchText"
+  (input)="onSearchChange()"
+/>
+
+  <!-- Status Dropdown -->
+  <select [(ngModel)]="statusFilter" (change)="onStatusChange()">
+    <option value="ALL">All Status</option>
+<option value="PRESENT">Present</option>
+<option value="ABSENT">Absent</option>
+<option value="LEAVE">Leave</option>
+<option value="LATE">Late</option>
+  </select>
+
+  <!-- Department -->
+  <select [(ngModel)]="department" (change)="applyFilters()">
+    <option value="ALL">All Departments</option>
+    <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+  </select>
+
+  <button class="btn" (click)="applyFilters()">Search</button>
+  <button class="btn green" (click)="exportExcel()">Export</button>
+
+</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Employee</th>
+              <th>Email</th>
+              <th>Dept</th>
+              <th>In</th>
+              <th>Out</th>
+              <th>Hours</th>
+              <th>Status</th>
+              <th class="action-col">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let e of filteredAttendanceList">
+              <td>{{ e.attendanceDate }}</td>
+              <td class="emp-name">{{ getEmployeeName(e.email) }}</td>
+              <td>{{ e.email }}</td>
+              <td>{{ e.department || '-' }}</td>
+              <td>{{ formatTime(e.checkInTime) || '--' }}</td>
+              <td>{{ formatTime(e.checkOutTime) || '--' }}</td>
+              <td>{{ getWorkingHours(e.checkInTime, e.checkOutTime) }}</td>
+
+              <td>
+  <span class="status"
+  [class.present]="getDisplayStatus(e) === 'PRESENT'"
+  [class.late]="getDisplayStatus(e) === 'LATE'"
+  [class.absent]="getDisplayStatus(e) === 'ABSENT'"
+  [class.leave]="getDisplayStatus(e) === 'LEAVE'">
+  {{ getDisplayStatus(e) }}
+</span>
+              </td>
+ <td class="action-cell">
+  <button class="icon-btn" (click)="openEditModal(e)" title="Edit">
+    ✏️
+  </button>
+</td>
+            </tr>
+          </tbody>
+  
+        </table>
+
+        <!-- ================= EDIT MODAL ================= -->
+<div class="modal-backdrop" *ngIf="showEditModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3>Edit Attendance</h3>
+      <span class="close" (click)="showEditModal = false">×</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-grid">
+
+        <label>
+          Email
+          <input type="text"
+                 [(ngModel)]="selectedAttendance.email"
+                 disabled />
+        </label>
+
+        <label>
+          Date
+          <input type="text"
+                 [(ngModel)]="selectedAttendance.attendanceDate"
+                 disabled />
+        </label>
+
+     <label>
+  Check In
+  <input
+    type="time"
+    [(ngModel)]="selectedAttendance.checkInTime"
+    (change)="onTimeChange()"
+  />
+</label>
+
+<label>
+  Check Out
+  <input
+    type="time"
+    [(ngModel)]="selectedAttendance.checkOutTime"
+    (change)="onTimeChange()"
+  />
+</label>
+
+      <label>
+  Working Hours
+  <input
+    type="text"
+    [value]="formatWorkingTime(selectedAttendance.workingMinutes)"
+    disabled
+  />
+</label>
+
+        <label>
+          Status
+          <select [(ngModel)]="selectedAttendance.status">
+            <option value="PRESENT">Present</option>
+            <option value="ABSENT">Absent</option>
+            <option value="LEAVE">Leave</option>
+            <option value="LATE">Late</option>
+          </select>
+        </label>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn green" (click)="saveAttendance()">Save</button>
+        <button class="btn red" (click)="showEditModal = false">Cancel</button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+
+      <!-- DONUT -->
+<div class="card donut-card">
+  <h3>Today Attendance</h3>
+
+  <div class="donut-layout">
+
+    <div class="donut-left">
+      <div class="chart-wrapper">
+<canvas
+  baseChart
+  [data]="donutChartData"
+  [options]="donutChartOptions"
+  [type]="'doughnut'"
+  (chartHover)="onDonutHover($event)">
+</canvas>
+
+
+     <div class="donut-center">
+  <div class="total-label">Total</div>
+  <div class="total-value">{{ summary.totalEmployees }}</div>
+
+  <div class="hover-label" *ngIf="hoverLabel">
+    {{ hoverLabel }}
+  </div>
+</div>
+      </div>
+    </div>
+
+    <div class="donut-right">
+      <div class="stat green">
+        <span>Present</span>
+        <b>{{ summary.present }}</b>
+      </div>
+
+      <div class="stat red">
+        <span>Absent</span>
+        <b>{{ summary.absent }}</b>
+      </div>
+
+      <div class="stat blue">
+        <span>Leave</span>
+        <b>{{ summary.leave }}</b>
+      </div>
+
+      <div class="stat orange">
+        <span>Late</span>
+        <b>{{ summary.late }}</b>
+      </div>
+
+      <div class="stat purple">
+        <span>Half Day</span>
+        <b>{{ summary.halfDay }}</b>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      <!-- QUICK ACTIONS -->
+<!-- QUICK ACTIONS -->
+<div class="quick-action">
+  <div class="action-card holiday" (click)="openHolidayModal()">
+
+    <div class="holiday-left">
+      <span class="holiday-icon">📅</span>
+    </div>
+
+    <div class="holiday-right">
+      <h4>Holiday Management</h4>
+      <p>Add, view and manage company holidays</p>
+
+      <button class="holiday-btn">
+        Manage Holidays →
+      </button>
+    </div>
+
+  </div>
+</div>
+<!-- HOLIDAY MODAL -->
+<div class="modal-backdrop" *ngIf="showHolidayModal">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3>Holiday Management</h3>
+      <span class="close" (click)="closeHolidayModal()">×</span>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- ADD HOLIDAY -->
+      <div class="form-grid">
+        <label>
+          Holiday Date
+          <input type="date" [(ngModel)]="holiday.holidayDate" />
+        </label>
+
+        <label>
+          Holiday Name
+          <input type="text" [(ngModel)]="holiday.name" placeholder="Eg: Diwali" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn green" (click)="addHoliday()">Add Holiday</button>
+      </div>
+
+      <!-- HOLIDAY LIST -->
+<!-- HOLIDAY LIST -->
+<!-- EXISTING HOLIDAYS -->
+<div class="holiday-list">
+
+  <h4>Existing Holidays</h4>
+
+  <div *ngIf="loadingHolidays" class="loading-box">
+    Loading holidays...
+  </div>
+
+  <div *ngIf="!loadingHolidays && holidays.length === 0" class="empty-box">
+    No holidays found
+  </div>
+
+  <div *ngIf="!loadingHolidays && holidays.length > 0" class="table-wrapper">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let h of holidays">
+          <td>{{ h.holidayDate }}</td>
+          <td>{{ h.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+
+

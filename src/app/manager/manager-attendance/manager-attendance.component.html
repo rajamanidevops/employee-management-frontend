@@ -1,0 +1,71 @@
+<div class="attendance-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Team Attendance</h2>
+    <p>Manage and review team attendance records</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="field">
+      <label>From Date</label>
+      <input type="date"
+             [(ngModel)]="fromDate"
+             (change)="onFromDateChange($event)" />
+    </div>
+
+    <div class="field">
+      <label>To Date</label>
+      <input type="date"
+             [(ngModel)]="toDate"
+             [min]="fromDate"
+             (change)="onToDateChange($event)"
+             [disabled]="!fromDate" />
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <!-- TABLE -->
+  <div class="table-card" *ngIf="attendanceList.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th class="action-col">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of attendanceList">
+          <td>{{ a.email }}</td>
+          <td>{{ a.attendanceDate || a.date }}</td>
+
+          <td>
+            <span class="status" [ngClass]="a.status?.toLowerCase()">
+              {{ a.status }}
+            </span>
+          </td>
+
+          <td>{{ a.checkInTime || '--' }}</td>
+          <td>{{ a.checkOutTime || '--' }}</td>
+
+          <td class="actions">
+            <button class="present"
+              (click)="overrideStatus(a,'PRESENT')">Present</button>
+
+            <button class="absent"
+              (click)="overrideStatus(a,'ABSENT')">Absent</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

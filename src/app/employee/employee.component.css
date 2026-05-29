@@ -10,20 +10,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
 }
 
-/* SEARCH */
+/* RIGHT SIDE GROUP */
+.action-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* SEARCH WIDTH FIX (optional better look) */
 .search-field {
-  width: 230px;        /* reduced width */
-  height: 45px;        /* reduce height */
-  padding: 10px;
-  border-radius: 6px;
-}
-
-/* ADD BUTTON */
-.add-btn {
-  height: 36px;
+  width: 260px;
 }
 
 /* TABLE CARD */
@@ -56,15 +54,21 @@ td.mat-cell {
   padding: 10px 12px;
 }
 
-/* ROW LINES – STRAIGHT (NO ZIGZAG) */
-tr.mat-row {
-  border-bottom: 1px solid #e5e7eb;
+td.mat-cell.actions {
+  padding: 0;                /* remove uneven padding */
+  text-align: center;
+  vertical-align: middle;
 }
 
+/* STRAIGHT HORIZONTAL LINES */
+.professional-table th,
+.professional-table td {
+  border-bottom: 1px solid #e5e7eb;
+}
 /* ACTION ICONS */
 .actions {
   display: flex;
-  gap: 8px;
+  gap: 0px;
   justify-content: center;
 }
 
@@ -80,12 +84,103 @@ html, body {
   overflow-x: hidden;  /* remove horizontal scroll */
 }
 
+.status-chip {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-chip.active {
+  background: #dcfce7;
+  color: #166534;
+}
 
 
 
+/* MAIN ACTION BUTTON */
 
+/* MAIN BUTTON */
+/* CIRCULAR ACTION BUTTON */
+/* ==============================
+   CIRCULAR ICON ACTION BUTTON
+============================== */
+.action-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
 
+  padding: 0 !important;
+  border-radius: 50%;
 
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
 
+/* FORCE CENTER ICON (Angular MDC FIX) */
+.action-btn .mdc-button__label,
+.action-btn .mat-button-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+/* ICON SIZE */
+.action-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 !important;
+}
+
+/* HOVER */
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================
+   COLORS
+============================== */
+.action-btn.upload {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.action-btn.download {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* TABLE ACTION BUTTONS */
+.table-action {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.table-action.view mat-icon {
+  color: #ec4899;
+}
+
+.table-action.edit mat-icon {
+  color: #3b82f6;
+}
+
+.table-action.delete mat-icon {
+  color: #ef4444;
+}
+
+.action-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}

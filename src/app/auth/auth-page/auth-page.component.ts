@@ -18,76 +18,84 @@ export class AuthPageComponent {
 
   mode: Mode = 'login';
 
-  // Login
+  // LOGIN
   email = '';
   password = '';
 
-  // Register
+  // REGISTER
   name = '';
   regEmail = '';
   regPassword = '';
 
-  // Forgot
+  // FORGOT
   forgotEmail = '';
   newPassword = '';
   confirmPassword = '';
 
   loading = false;
+  errorMessage = '';
+  successMessage = '';
 
   constructor(
     private auth: AuthService,
-    private snackBar: MatSnackBar,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef // ✅ Inject ChangeDetectorRef
   ) {}
 
   switchMode(mode: Mode) {
     this.mode = mode;
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.cdr.detectChanges(); // ✅ Fix NG0100
   }
 
-  // ================= LOGIN =================
-    login() {
-  if (this.loading) return;
+  login() {
+    if (this.loading) return;
 
-  this.loading = true;
+    this.loading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.cdr.detectChanges(); // ✅ Fix NG0100
 
-  this.auth.login({
-    email: this.email.trim().toLowerCase(),
-    password: this.password
-  }).subscribe({
-    next: (res: any) => {
-      this.loading = false;
+    this.auth.login({
+      email: this.email.trim().toLowerCase(),
+      password: this.password
+    }).subscribe({
+      next: (res: any) => {
+        this.loading = false;
 
-      if (res?.success) {
-        this.snackBar.open('Login successful', 'Close', {
-          duration: 2000,
-          verticalPosition: 'top'
-        });
+        if (res.success) {
+          const role = res.role || 'USER';
+          const email = this.email.trim().toLowerCase();
 
-        localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('email', email);
+          localStorage.setItem('role', role);
 
-        // ✅ KEEP EXISTING (DO NOT REMOVE)
-       
+          this.successMessage = 'Login successful';
+          this.cdr.detectChanges(); // ✅ Fix NG0100
+          this.snackBar.open(this.successMessage, 'Close', { duration: 2000, verticalPosition: 'top' });
 
-        // ✅ ADD THIS LINE (PROFILE NEEDS THIS)
-        localStorage.setItem('email', this.email.trim().toLowerCase());
-
-        localStorage.setItem('user', JSON.stringify({
-           email: this.email.trim().toLowerCase()
-        }));
-
-
-        this.router.navigateByUrl('/app/dashboard');
-      } else {
-        this.showError(res?.message || 'Invalid credentials');
+          setTimeout(() => {
+            if (role === 'ADMIN') this.router.navigate(['/app/dashboard']);
+            else this.router.navigate(['/app/profile']);
+          }, 0);
+        } else {
+          this.errorMessage = res.message || 'Invalid credentials';
+          this.cdr.detectChanges(); // ✅ Fix NG0100
+          this.snackBar.open(this.errorMessage, 'Close', { duration: 2500, verticalPosition: 'top' });
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = err?.error?.message || 'Server error';
+        this.cdr.detectChanges(); // ✅ Fix NG0100
+        this.snackBar.open(this.errorMessage, 'Close', { duration: 2500, verticalPosition: 'top' });
       }
-    },
-    error: (err) => {
-      this.loading = false;
-      this.showError(err?.error?.message || 'Server error');
-    }
-  });
-}
+    });
+  }
+
   // ================= REGISTER =================
   register() {
     if (!this.name || !this.regEmail || !this.regPassword) {
@@ -96,6 +104,7 @@ export class AuthPageComponent {
     }
 
     this.loading = true;
+    this.cdr.detectChanges(); // ✅ Fix NG0100
 
     this.auth.register({
       name: this.name,
@@ -103,24 +112,15 @@ export class AuthPageComponent {
       password: this.regPassword
     }).subscribe({
       next: (res: any) => {
-        setTimeout(() => {
-          this.loading = false;
-
-          this.snackBar.open(res.message || 'Registration successful', 'Close', {
-            duration: 2500,
-            verticalPosition: 'top'
-          });
-
-          this.switchMode('login');
-          this.cdr.detectChanges();
-        });
+        this.loading = false;
+        this.cdr.detectChanges(); // ✅ Fix NG0100
+        this.snackBar.open(res.message || 'Registration successful', 'Close', { duration: 2500 });
+        this.switchMode('login');
       },
       error: (err) => {
-        setTimeout(() => {
-          this.loading = false;
-          this.showError(err?.error?.message || 'Registration failed');
-          this.cdr.detectChanges();
-        });
+        this.loading = false;
+        this.cdr.detectChanges(); // ✅ Fix NG0100
+        this.showError(err?.error?.message || 'Registration failed');
       }
     });
   }
@@ -138,6 +138,7 @@ export class AuthPageComponent {
     }
 
     this.loading = true;
+    this.cdr.detectChanges(); // ✅ Fix NG0100
 
     this.auth.forgotPassword({
       email: this.forgotEmail,
@@ -145,33 +146,22 @@ export class AuthPageComponent {
       confirmPassword: this.confirmPassword
     }).subscribe({
       next: (res: any) => {
-        setTimeout(() => {
-          this.loading = false;
-
-          this.snackBar.open(res.message || 'Password updated', 'Close', {
-            duration: 2500,
-            verticalPosition: 'top'
-          });
-
-          this.switchMode('login');
-          this.cdr.detectChanges();
-        });
+        this.loading = false;
+        this.cdr.detectChanges(); // ✅ Fix NG0100
+        this.snackBar.open(res.message || 'Password updated', 'Close', { duration: 2500 });
+        this.switchMode('login');
       },
       error: (err) => {
-        setTimeout(() => {
-          this.loading = false;
-          this.showError(err?.error?.message || 'Reset failed');
-          this.cdr.detectChanges();
-        });
+        this.loading = false;
+        this.cdr.detectChanges(); // ✅ Fix NG0100
+        this.showError(err?.error?.message || 'Reset failed');
       }
     });
   }
 
-  // ================= COMMON =================
-  private showError(message: string) {
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      verticalPosition: 'top'
-    });
+  private showError(msg: string) {
+    this.errorMessage = msg;
+    this.cdr.detectChanges(); // ✅ Fix NG0100
+    this.snackBar.open(msg, 'Close', { duration: 2500, verticalPosition: 'top' });
   }
 }

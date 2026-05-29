@@ -1,0 +1,95 @@
+<div class="education-card">
+
+  <h3 class="section-title">Education Details</h3>
+
+  <!-- EDUCATION LIST -->
+  <div class="education-block" *ngFor="let edu of educationList">
+
+    <div class="grid">
+
+      <div class="form-row">
+        <label>Qualification</label>
+        <input [(ngModel)]="edu.qualification" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Degree</label>
+        <input [(ngModel)]="edu.degree" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Specialization</label>
+        <input [(ngModel)]="edu.specialization" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Institute</label>
+        <input [(ngModel)]="edu.institute" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>University</label>
+        <input [(ngModel)]="edu.university" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Year Of Passing</label>
+        <input type="number" [(ngModel)]="edu.yearOfPassing" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Percentage / CGPA</label>
+        <input [(ngModel)]="edu.percentageOrCgpa" [disabled]="!editMode">
+      </div>
+
+      <div class="form-row">
+        <label>Highest Qualification</label>
+        <select [(ngModel)]="edu.highestQualification" [disabled]="!editMode">
+          <option [ngValue]="true">Yes</option>
+          <option [ngValue]="false">No</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="row-actions" *ngIf="editMode">
+
+      <button class="delete-btn" (click)="delete(edu.id)">Delete</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ADD BUTTON -->
+  <button
+    class="add-btn"
+    *ngIf="editMode"
+    (click)="addEducation()"
+  >
+    + Add Education
+  </button>
+
+
+  <!-- BOTTOM LEFT BUTTONS -->
+  <div class="bottom-actions">
+
+    <button
+      class="edit-btn"
+      *ngIf="!editMode"
+      (click)="edit()"
+    >
+      Edit
+    </button>
+
+    <button
+      class="submit-btn"
+      *ngIf="editMode"
+      (click)="submit()"
+    >
+      Submit
+    </button>
+
+  </div>
+
+</div>

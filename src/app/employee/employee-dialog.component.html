@@ -1,5 +1,4 @@
 <div class="modal">
-
   <!-- HEADER -->
   <div class="modal-header">
     <h2>Employee Details</h2>
@@ -9,83 +8,83 @@
   </div>
 
   <!-- BODY -->
-  <div class="modal-body">
+  <div class="modal-body grid">
 
-    <!-- Emp No (USER INPUT) -->
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
       <mat-label>Emp No</mat-label>
-      <input
-        matInput
-        type="number"
-        required
-        [(ngModel)]="employee.empNo">
+      <input matInput required [(ngModel)]="employee.empNo">
     </mat-form-field>
 
-    <!-- Name -->
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
       <mat-label>Name</mat-label>
-      <input
-        matInput
-        required
-        [(ngModel)]="employee.name">
+      <input matInput required [(ngModel)]="employee.name">
     </mat-form-field>
 
-    <!-- Email -->
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
       <mat-label>Email</mat-label>
-      <input
-        matInput
-        type="email"
-        required
-        [(ngModel)]="employee.email">
+      <input matInput type="email" required [(ngModel)]="employee.email">
     </mat-form-field>
 
-    <!-- Department -->
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
       <mat-label>Department</mat-label>
       <mat-select required [(ngModel)]="employee.departmentId">
-        <mat-option *ngFor="let dept of departments" [value]="dept.deptId">
-          {{ dept.name }} 
+        <mat-option *ngFor="let d of departments" [value]="d.deptId">
+          {{ d.name }}
         </mat-option>
       </mat-select>
     </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Role</mat-label>
+      <mat-select required [(ngModel)]="employee.roleId">
+        <mat-option *ngFor="let r of roles" [value]="r.roleId">
+          {{ r.role }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Manager</mat-label>
+      <mat-select [(ngModel)]="employee.managerEmpNo">
+        <mat-option [value]="null">No Manager</mat-option>
+        <mat-option
+          *ngFor="let e of employees"
+          [value]="e.empNo"
+          [disabled]="e.empNo === employee.empNo">
+          {{ e.name }} ({{ e.empNo }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date of Joining</mat-label>
+      <input matInput [matDatepicker]="dojPicker"
+             [(ngModel)]="employee.dateOfJoining" required>
+      <mat-datepicker-toggle matSuffix [for]="dojPicker"></mat-datepicker-toggle>
+      <mat-datepicker #dojPicker></mat-datepicker>
+    </mat-form-field>
+
+<mat-form-field appearance="outline">
+  <mat-label>Date of Leaving</mat-label>
+  <input
+    matInput
+    [matDatepicker]="dolPicker"
+    [(ngModel)]="employee.dateOfLeaving"
+    [min]="employee.dateOfJoining">
+
+  <mat-datepicker-toggle matSuffix [for]="dolPicker"></mat-datepicker-toggle>
+  <mat-datepicker #dolPicker></mat-datepicker>
+</mat-form-field>
 
   </div>
 
   <!-- FOOTER -->
   <div class="modal-footer">
     <button mat-button (click)="close()">Cancel</button>
-    <button
-      mat-raised-button
-      color="primary"
-      [disabled]="!employee.empNo || !employee.name || !employee.email || !employee.departmentId"
+    <button mat-raised-button color="primary"
+      [disabled]="!employee.empNo || !employee.name || !employee.email || !employee.departmentId || !employee.roleId || !employee.dateOfJoining"
       (click)="save()">
       Save
     </button>
   </div>
-
 </div>
-
-
- 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

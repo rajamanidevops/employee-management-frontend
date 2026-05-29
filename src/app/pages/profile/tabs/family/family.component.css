@@ -1,0 +1,60 @@
+.family-container{
+padding:20px;
+}
+
+.section-title{
+margin-top:25px;
+margin-bottom:10px;
+font-size:18px;
+font-weight:600;
+border-bottom:1px solid #ddd;
+padding-bottom:5px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.form-row{
+display:flex;
+flex-direction:column;
+}
+
+.form-row label{
+font-size:13px;
+color:#666;
+margin-bottom:3px;
+}
+
+.form-row input,
+.form-row select{
+padding:6px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+.action-buttons{
+margin-top:25px;
+display:flex;
+gap:10px;
+}
+
+.edit-btn{
+background:#1976d2;
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:4px;
+cursor:pointer;
+}
+
+.save-btn{
+background:#2e7d32;
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:4px;
+cursor:pointer;
+}
